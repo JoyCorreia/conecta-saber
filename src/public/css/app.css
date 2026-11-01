@@ -1,0 +1,43 @@
+:root {
+  --cor-marca: #c5192d;
+  --cor-marca-escura: #9e1424;
+}
+
+.btn-marca {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--cor-marca);
+  --bs-btn-border-color: var(--cor-marca);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--cor-marca-escura);
+  --bs-btn-hover-border-color: var(--cor-marca-escura);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--cor-marca-escura);
+  --bs-btn-active-border-color: var(--cor-marca-escura);
+}
+
+.capa {
+  background: var(--cor-marca);
+  color: #fff;
+}
+
+.selo {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  font-size: 0.875rem;
+}
+
+.fundo-suave {
+  background: #f8f5f2;
+}
+
+.barra-marca {
+  background: var(--cor-marca);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #1a1a1a;
+  outline-offset: 2px;
+}

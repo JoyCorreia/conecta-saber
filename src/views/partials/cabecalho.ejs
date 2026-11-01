@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= titulo %> | Conecta Saber</title>
+  <meta name="description" content="Conecta Saber: voluntários e alunos juntos pelo reforço escolar gratuito.">
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#conteudo">Ir para o conteúdo</a>
+  <header>
+    <nav class="navbar navbar-expand-md border-bottom bg-white" aria-label="Principal">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="/">Conecta Saber</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto align-items-md-center gap-md-2">
+            <% if (!usuario) { %>
+              <li class="nav-item"><a class="nav-link" href="/login">Entrar</a></li>
+              <li class="nav-item"><a class="nav-link" href="/cadastro/voluntario">Quero ajudar</a></li>
+              <li class="nav-item"><a class="btn btn-marca" href="/cadastro/aluno">Quero reforço</a></li>
+            <% } else if (usuario.perfil === 'aluno') { %>
+              <li class="nav-item"><a class="nav-link" href="/horarios">Buscar horários</a></li>
+              <li class="nav-item"><a class="nav-link" href="/sessoes">Minhas sessões</a></li>
+            <% } else if (usuario.perfil === 'voluntario') { %>
+              <li class="nav-item"><a class="nav-link" href="/voluntario/horarios">Meus horários</a></li>
+              <li class="nav-item"><a class="nav-link" href="/sessoes">Minhas sessões</a></li>
+            <% } else { %>
+              <li class="nav-item"><a class="nav-link" href="/admin/voluntarios">Voluntários</a></li>
+              <li class="nav-item"><a class="nav-link" href="/admin/campanha">Campanha</a></li>
+            <% } %>
+            <% if (usuario) { %>
+              <li class="nav-item">
+                <form method="post" action="/logout"><button class="btn btn-link nav-link" type="submit">Sair</button></form>
+              </li>
+            <% } %>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="conteudo">
+    <% if (sucesso) { %>
+      <div class="container mt-3"><div class="alert alert-success" role="status"><%= sucesso %></div></div>
+    <% } %>
+    <% if (erro) { %>
+      <div class="container mt-3"><div class="alert alert-danger" role="alert"><%= erro %></div></div>
+    <% } %>

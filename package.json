@@ -1,0 +1,38 @@
+{
+  "name": "conecta-saber",
+  "version": "0.1.0",
+  "description": "Plataforma da campanha Conecta Saber: conecta voluntários a alunos que precisam de reforço escolar gratuito.",
+  "private": true,
+  "license": "MIT",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node --env-file=.env --watch src/server.js",
+    "start": "node src/server.js",
+    "migrate": "sequelize-cli db:migrate",
+    "migrate:undo": "sequelize-cli db:migrate:undo:all",
+    "seed": "sequelize-cli db:seed:all",
+    "pretest": "node --env-file=.env.test node_modules/sequelize-cli/lib/sequelize db:migrate",
+    "test": "node --env-file=.env.test --test --test-concurrency=1 \"tests/**/*.test.js\""
+  },
+  "dependencies": {
+    "bcryptjs": "3.0.3",
+    "bootstrap": "5.3.8",
+    "connect-pg-simple": "10.0.0",
+    "ejs": "7.0.2",
+    "express": "5.3.0",
+    "express-rate-limit": "8.7.2",
+    "express-session": "1.19.0",
+    "express-validator": "7.3.2",
+    "helmet": "8.3.0",
+    "luxon": "3.7.2",
+    "pg": "8.23.1",
+    "sequelize": "6.37.8",
+    "sequelize-cli": "6.6.5"
+  },
+  "devDependencies": {
+    "supertest": "7.3.1"
+  }
+}

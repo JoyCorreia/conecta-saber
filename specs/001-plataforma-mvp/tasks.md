@@ -8,23 +8,23 @@ Tarefas marcadas com **(Joyce)** são feitas por quem entrega o projeto.
 
 ## Sprint 1: base e campanha (02 a 04/11)
 
-- [ ] **T01** Inicializar `package.json` (Node 22), scripts `dev`, `start`, `migrate`, `seed` e `test`, e `.env.example`.
+- [x] **T01** Inicializar `package.json` (Node 22), scripts `dev`, `start`, `migrate`, `seed` e `test`, e `.env.example`.
   Verificação: `npm install` conclui sem erros.
-- [ ] **T02** Criar `docker-compose.yml` com bancos de desenvolvimento e de teste.
+- [x] **T02** Criar `docker-compose.yml` com bancos de desenvolvimento e de teste.
   Verificação: os dois bancos aceitam conexão.
-- [ ] **T03** Configurar Sequelize e criar `src/app.js`, `src/server.js`, EJS, Bootstrap, `helmet` e páginas de erro 404 e 500.
+- [x] **T03** Configurar Sequelize e criar `src/app.js`, `src/server.js`, EJS, Bootstrap, `helmet` e páginas de erro 404 e 500.
   Verificação: a aplicação abre localmente e uma rota inexistente mostra a página 404.
-- [ ] **T04** Criar as migrations de todas as tabelas, com o índice único parcial de `sessoes` e a restrição `EXCLUDE` de `horarios`.
+- [x] **T04** Criar as migrations de todas as tabelas, com o índice único parcial de `sessoes` e a restrição `EXCLUDE` de `horarios`.
   Verificação: `migrate` e o desfazer das migrations rodam em banco vazio.
-- [ ] **T05** Criar os models e associações.
+- [x] **T05** Criar os models e associações.
   Verificação: teste carrega cada model e uma associação de cada tipo.
-- [ ] **T06** Criar seeders: disciplinas, linha da `campanha` com as metas iniciais e administrador lido do ambiente.
+- [x] **T06** Criar seeders: disciplinas, linha da `campanha` com as metas iniciais e administrador lido do ambiente.
   Verificação: rodar `seed` duas vezes não duplica registros.
-- [ ] **T07** Configurar `node:test`, `supertest` e a limpeza do banco de teste entre testes.
+- [x] **T07** Configurar `node:test`, `supertest` e a limpeza do banco de teste entre testes.
   Verificação: `npm test` executa um teste de fumaça em `GET /`.
-- [ ] **T08** Criar o layout base responsivo, com menu por perfil e mensagens de sucesso e erro.
+- [x] **T08** Criar o layout base responsivo, com menu por perfil e mensagens de sucesso e erro.
   Verificação: layout conferido em largura de celular e de computador.
-- [ ] **T09** Implementar a página da campanha, com chamadas para os cadastros e indicadores vindos de um service. **RF-01**
+- [x] **T09** Implementar a página da campanha, com chamadas para os cadastros e indicadores vindos de um service. **RF-01**
   Verificação: teste abre `/` sem login e encontra as chamadas e os indicadores.
 
 ## Sprint 2: cadastros e acesso (05 a 08/11)

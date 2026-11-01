@@ -1,0 +1,69 @@
+<%- include('partials/cabecalho') %>
+
+<section class="capa py-5">
+  <div class="container py-md-4">
+    <p class="selo mb-3">ODS 4 · Educação de Qualidade</p>
+    <h1 class="display-5 fw-bold">Uma hora do seu tempo pode mudar o futuro de um aluno.</h1>
+    <p class="lead col-lg-8">
+      O Conecta Saber aproxima voluntários de alunos que precisam de reforço escolar gratuito,
+      com sessões online em disciplinas como Matemática e Português.
+    </p>
+    <div class="d-flex flex-wrap gap-2 mt-4">
+      <a class="btn btn-light btn-lg" href="/cadastro/aluno">Quero reforço</a>
+      <a class="btn btn-outline-light btn-lg" href="/cadastro/voluntario">Quero ser voluntário</a>
+    </div>
+  </div>
+</section>
+
+<section class="container py-5" aria-labelledby="titulo-problema">
+  <h2 id="titulo-problema" class="h3 fw-bold">Por que esta campanha existe</h2>
+  <p class="col-lg-8">
+    Muitos alunos de escolas públicas acumulam dificuldades nas disciplinas básicas sem ter acesso
+    a reforço escolar. O ODS 4 da ONU propõe garantir educação inclusiva, equitativa e de qualidade
+    para todos. Aqui, a conscientização vira ação: quem quer ajudar encontra quem precisa de apoio.
+  </p>
+</section>
+
+<section class="fundo-suave py-5" aria-labelledby="titulo-participar">
+  <div class="container">
+    <h2 id="titulo-participar" class="h3 fw-bold mb-4">Como participar</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <h3 class="h5 fw-bold">1. Faça seu cadastro</h3>
+        <p class="mb-0">Alunos informam suas necessidades. Voluntários contam o que podem ensinar e passam por aprovação.</p>
+      </div>
+      <div class="col-md-4">
+        <h3 class="h5 fw-bold">2. Escolha um horário</h3>
+        <p class="mb-0">Voluntários publicam horários, e alunos reservam o que combina com sua rotina.</p>
+      </div>
+      <div class="col-md-4">
+        <h3 class="h5 fw-bold">3. Participe da sessão</h3>
+        <p class="mb-0">O encontro acontece online, pelo link da sala, sem nenhum custo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container py-5" aria-labelledby="titulo-indicadores">
+  <h2 id="titulo-indicadores" class="h3 fw-bold mb-4">Nosso impacto até agora</h2>
+  <div class="row g-3">
+    <% indicadores.forEach((item) => { %>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card h-100">
+          <div class="card-body">
+            <p class="text-secondary mb-1"><%= item.nome %></p>
+            <p class="h2 fw-bold mb-1"><%= item.valor.toLocaleString('pt-BR') %></p>
+            <p class="small text-secondary">Meta: <%= item.meta.toLocaleString('pt-BR') %></p>
+            <div class="progress" role="progressbar" aria-label="<%= item.nome %>" aria-valuenow="<%= item.percentual %>" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar barra-marca" data-percentual="<%= item.percentual %>"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</section>
+
+<script src="/js/progresso.js"></script>
+
+<%- include('partials/rodape') %>
