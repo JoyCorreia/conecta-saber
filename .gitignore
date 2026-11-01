@@ -1,0 +1,20 @@
+# Dependências e build
+node_modules/
+dist/
+coverage/
+
+# Segredos e ambiente
+.env
+.env.*
+!.env.example
+
+# Logs e sistema
+*.log
+.DS_Store
+Thumbs.db
+
+# Material da disciplina e formulários com dados pessoais (repositório será público)
+docs/01.etapa1/
+docs/02.etapa2/
+PICPIT_atividade_preenchida.docx
+~$*
