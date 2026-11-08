@@ -25,6 +25,11 @@ app.use(helmet({
 app.use('/vendor/bootstrap', express.static(path.join(__dirname, '..', 'node_modules', 'bootstrap', 'dist')));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.urlencoded({ extended: false }));
+// No Express 5, um POST sem corpo deixa req.body indefinido; os controllers esperam um objeto.
+app.use((req, res, next) => {
+  req.body ??= {};
+  next();
+});
 
 app.use(sessao);
 app.use(carregarUsuario);

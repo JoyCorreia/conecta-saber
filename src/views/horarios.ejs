@@ -1,0 +1,48 @@
+<%- include('partials/cabecalho') %>
+
+<section class="container py-5">
+  <h1 class="h2 fw-bold">Buscar horários</h1>
+  <p class="mb-4">Escolha uma disciplina e reserve um horário livre. As sessões são online, e os horários estão no fuso de Brasília.</p>
+
+  <form class="row g-2 align-items-end mb-4" method="get" action="/horarios" role="search">
+    <div class="col-sm-8 col-md-5">
+      <label class="form-label" for="disciplina">Disciplina</label>
+      <select class="form-select" id="disciplina" name="disciplina">
+        <option value="">Todas as disciplinas</option>
+        <% disciplinas.forEach((disciplina) => { %>
+          <option value="<%= disciplina.id %>" <%= disciplinaId === disciplina.id ? 'selected' : '' %>><%= disciplina.nome %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="col-sm-4 col-md-auto">
+      <button class="btn btn-outline-dark w-100" type="submit">Buscar</button>
+    </div>
+  </form>
+
+  <% if (horarios.length === 0) { %>
+    <p class="alert alert-light border" role="status">
+      Nenhum horário livre <%= disciplinaId ? 'nesta disciplina' : '' %> no momento. Volte mais tarde ou escolha outra disciplina.
+    </p>
+  <% } else { %>
+    <p class="text-secondary" role="status"><%= horarios.length === 1 ? '1 horário livre' : `${horarios.length} horários livres` %>.</p>
+    <ul class="list-group">
+      <% horarios.forEach((horario) => { %>
+        <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
+          <div>
+            <p class="fw-bold mb-1"><%= horario.disciplina.nome %></p>
+            <p class="mb-1"><%= formatarPeriodo(horario.inicio, horario.fim) %></p>
+            <p class="small text-secondary mb-0">Com <%= horario.voluntario.usuario.nome %></p>
+          </div>
+          <form method="post" action="/horarios/<%= horario.id %>/reservar">
+            <input type="hidden" name="disciplina" value="<%= disciplinaId || '' %>">
+            <button class="btn btn-marca" type="submit">
+              Reservar <span class="visually-hidden"><%= horario.disciplina.nome %>, <%= formatarPeriodo(horario.inicio, horario.fim) %></span>
+            </button>
+          </form>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+</section>
+
+<%- include('partials/rodape') %>

@@ -4,6 +4,7 @@ const cadastroController = require('../controllers/cadastroController');
 const autenticacaoController = require('../controllers/autenticacaoController');
 const adminController = require('../controllers/adminController');
 const voluntarioController = require('../controllers/voluntarioController');
+const alunoController = require('../controllers/alunoController');
 const { regrasHorario } = require('../validators/horario');
 const { exigirPerfil } = require('../middlewares/autenticacao');
 const { limiteLogin } = require('../middlewares/limiteLogin');
@@ -21,6 +22,9 @@ router.post('/cadastro/voluntario', regrasVoluntario, cadastroController.cadastr
 router.get('/login', autenticacaoController.formulario);
 router.post('/login', limiteLogin, autenticacaoController.entrar);
 router.post('/logout', autenticacaoController.sair);
+
+router.get('/horarios', exigirPerfil('aluno'), alunoController.buscarHorarios);
+router.post('/horarios/:id/reservar', exigirPerfil('aluno'), alunoController.reservar);
 
 router.get('/voluntario/horarios', exigirPerfil('voluntario'), voluntarioController.pagina);
 router.post('/voluntario/horarios', exigirPerfil('voluntario'), regrasHorario, voluntarioController.publicar);

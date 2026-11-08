@@ -43,6 +43,11 @@ test('RF-04: login com sucesso leva cada perfil à sua área', async () => {
   }
 });
 
+test('RF-04: POST sem corpo recebe a mensagem genérica, sem erro interno', async () => {
+  await request(app).post('/login').expect(401);
+  await request(app).post('/cadastro/aluno').expect(422);
+});
+
 test('RF-04: o e-mail não diferencia maiúsculas e minúsculas', async () => {
   await criarUsuario('aluno');
 
