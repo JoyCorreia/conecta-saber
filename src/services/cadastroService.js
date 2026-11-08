@@ -2,7 +2,7 @@ const bcrypt = require('bcryptjs');
 const { DateTime } = require('luxon');
 const { UniqueConstraintError } = require('sequelize');
 const {
-  sequelize, Usuario, Aluno, Disciplina,
+  sequelize, Usuario, Aluno, Voluntario, Disciplina,
 } = require('../models');
 const { ErroValidacao } = require('./erros');
 
@@ -22,6 +22,31 @@ async function conferirEmailEDisciplinas(email, disciplinaIds, erros) {
   if (encontradas !== new Set(disciplinaIds).size) erros.disciplinas = 'Escolha disciplinas da lista.';
 }
 
+// Cria o usuário e o registro do perfil na mesma transação.
+// `criarPerfil` recebe o usuário criado e a transação, e devolve o registro com setDisciplinas.
+async function criarConta(dados, perfil, erros, criarPerfil) {
+  const disciplinaIds = dados.disciplinas.map(Number);
+  await conferirEmailEDisciplinas(dados.email, disciplinaIds, erros);
+  if (Object.keys(erros).length > 0) throw new ErroValidacao(erros);
+
+  const senhaHash = await bcrypt.hash(dados.senha, CUSTO_HASH);
+
+  try {
+    return await sequelize.transaction(async (transaction) => {
+      const usuario = await Usuario.create({
+        nome: dados.nome, email: dados.email, senhaHash, perfil,
+      }, { transaction });
+      const registro = await criarPerfil(usuario, transaction);
+      await registro.setDisciplinas(disciplinaIds, { transaction });
+      return usuario;
+    });
+  } catch (erro) {
+    // Dois cadastros simultâneos com o mesmo e-mail: o índice único do banco recusa o segundo.
+    if (erro instanceof UniqueConstraintError) throw new ErroValidacao({ email: EMAIL_REPETIDO });
+    throw erro;
+  }
+}
+
 // RF-02: cadastro de aluno, com consentimento do responsável para menores de 18 anos (LGPD, art. 14).
 async function cadastrarAluno(dados) {
   const erros = {};
@@ -33,38 +58,26 @@ async function cadastrarAluno(dados) {
     if (dados.consentimento !== 'sim') erros.consentimento = 'Para menores de 18 anos, o consentimento do responsável é obrigatório.';
   }
 
-  const disciplinaIds = dados.disciplinas.map(Number);
-  await conferirEmailEDisciplinas(dados.email, disciplinaIds, erros);
-  if (Object.keys(erros).length > 0) throw new ErroValidacao(erros);
+  // Dados do responsável só são guardados quando exigidos, para coletar o mínimo.
+  return criarConta(dados, 'aluno', erros, (usuario, transaction) => Aluno.create({
+    usuarioId: usuario.id,
+    dataNascimento: dados.dataNascimento,
+    serie: dados.serie,
+    responsavelNome: menor ? dados.responsavelNome : null,
+    responsavelEmail: menor ? dados.responsavelEmail : null,
+    consentimentoEm: menor ? new Date() : null,
+  }, { transaction }));
+}
 
-  const senhaHash = await bcrypt.hash(dados.senha, CUSTO_HASH);
-
-  try {
-    return await sequelize.transaction(async (transaction) => {
-      const usuario = await Usuario.create({
-        nome: dados.nome, email: dados.email, senhaHash, perfil: 'aluno',
-      }, { transaction });
-
-      // Dados do responsável só são guardados quando exigidos, para coletar o mínimo.
-      const aluno = await Aluno.create({
-        usuarioId: usuario.id,
-        dataNascimento: dados.dataNascimento,
-        serie: dados.serie,
-        responsavelNome: menor ? dados.responsavelNome : null,
-        responsavelEmail: menor ? dados.responsavelEmail : null,
-        consentimentoEm: menor ? new Date() : null,
-      }, { transaction });
-
-      await aluno.setDisciplinas(disciplinaIds, { transaction });
-      return usuario;
-    });
-  } catch (erro) {
-    // Dois cadastros simultâneos com o mesmo e-mail: o índice único do banco recusa o segundo.
-    if (erro instanceof UniqueConstraintError) throw new ErroValidacao({ email: EMAIL_REPETIDO });
-    throw erro;
-  }
+// RF-03: o voluntário começa pendente e só publica horários depois de aprovado (RF-05).
+async function cadastrarVoluntario(dados) {
+  return criarConta(dados, 'voluntario', {}, (usuario, transaction) => Voluntario.create({
+    usuarioId: usuario.id,
+    apresentacao: dados.apresentacao,
+    status: 'pendente',
+  }, { transaction }));
 }
 
 module.exports = {
-  calcularIdade, cadastrarAluno, conferirEmailEDisciplinas, CUSTO_HASH, EMAIL_REPETIDO,
+  calcularIdade, cadastrarAluno, cadastrarVoluntario, CUSTO_HASH, EMAIL_REPETIDO,
 };

@@ -34,7 +34,7 @@ Tarefas marcadas com **(Joyce)** são feitas por quem entrega o projeto.
   Verificação: teste recebe redirecionamento sem login e 403 com perfil errado.
 - [x] **T12** Implementar o cadastro de aluno, com a regra de menor de 18 anos e o registro do consentimento. **RF-02**
   Verificação: testes de e-mail repetido, menor sem responsável, menor com responsável e adulto.
-- [ ] **T13** Implementar o cadastro de voluntário, com status `pendente`. **RF-03**
+- [x] **T13** Implementar o cadastro de voluntário, com status `pendente`. **RF-03**
   Verificação: teste confirma o status inicial e a senha guardada como hash.
 - [ ] **T14** Implementar login e logout, com limite de tentativas. **RF-04**
   Verificação: testes de sucesso, mensagem genérica em falha, logout e limite de tentativas.

@@ -40,6 +40,8 @@ Transformar a sensibilização da campanha em ação: quem chega à plataforma c
 
 **RF-03: Cadastro de voluntário.** Coleta nome, e-mail, senha, disciplinas que ensina e uma breve apresentação.
 - O voluntário começa com status "pendente" e só publica horários depois de aprovado.
+- E-mail já cadastrado, por qualquer perfil, é recusado.
+- A senha segue as mesmas regras do RF-02, e a apresentação tem de 30 a 1.000 caracteres.
 
 **RF-04: Login e logout.** Usuários entram com e-mail e senha.
 - Credenciais inválidas geram uma mensagem que não revela qual campo está errado.

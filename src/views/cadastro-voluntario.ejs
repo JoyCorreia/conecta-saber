@@ -1,0 +1,36 @@
+<%- include('partials/cabecalho') %>
+
+<section class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <h1 class="h2 fw-bold">Quero ser voluntário</h1>
+      <p class="mb-4">
+        Ofereça algumas horas para dar reforço escolar online e gratuito. Como atendemos menores de idade,
+        cada cadastro passa pela aprovação da equipe antes de você publicar horários.
+      </p>
+
+      <form method="post" action="/cadastro/voluntario" novalidate>
+        <%- include('partials/campos-conta') %>
+
+        <%- include('partials/campo-disciplinas', { legenda: 'Quais disciplinas você pode ensinar?' }) %>
+
+        <div class="mb-4">
+          <label class="form-label" for="apresentacao">Apresentação</label>
+          <textarea class="form-control<%= erros.apresentacao ? ' is-invalid' : '' %>" id="apresentacao"
+            name="apresentacao" rows="5" maxlength="1000" required
+            aria-describedby="<%= erros.apresentacao ? 'erro-apresentacao ' : '' %>ajuda-apresentacao"
+            <% if (erros.apresentacao) { %>aria-invalid="true"<% } %>><%= valores.apresentacao || '' %></textarea>
+          <div class="form-text" id="ajuda-apresentacao">
+            Conte sua formação ou experiência e por que quer ajudar. De 30 a 1.000 caracteres.
+          </div>
+          <% if (erros.apresentacao) { %><div class="invalid-feedback" id="erro-apresentacao"><%= erros.apresentacao %></div><% } %>
+        </div>
+
+        <button class="btn btn-marca btn-lg w-100" type="submit">Enviar cadastro</button>
+        <p class="text-center mt-3 mb-0">Já tem cadastro? <a href="/login">Entre aqui</a>.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/rodape') %>

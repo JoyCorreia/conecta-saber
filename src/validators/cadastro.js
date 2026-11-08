@@ -55,4 +55,14 @@ const regrasAluno = [
     .isLength({ max: 160 }).withMessage('O e-mail pode ter no máximo 160 caracteres.'),
 ];
 
-module.exports = { SERIES, camposConta, regrasAluno };
+// RF-03.
+const regrasVoluntario = [
+  ...camposConta,
+  body('apresentacao').trim()
+    .isLength({ min: 30, max: 1000 })
+    .withMessage('Escreva uma apresentação de 30 a 1.000 caracteres.'),
+];
+
+module.exports = {
+  SERIES, camposConta, regrasAluno, regrasVoluntario,
+};
