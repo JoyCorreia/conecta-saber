@@ -1,0 +1,33 @@
+<%- include('partials/cabecalho') %>
+
+<section class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-sm-10 col-md-7 col-lg-5">
+      <h1 class="h2 fw-bold">Entrar</h1>
+      <p class="mb-4">Use o e-mail e a senha informados no seu cadastro.</p>
+
+      <form method="post" action="/login">
+        <div class="mb-3">
+          <label class="form-label" for="email">E-mail</label>
+          <input class="form-control" id="email" name="email" type="email" autocomplete="username"
+            maxlength="160" required value="<%= valores.email || '' %>">
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label" for="senha">Senha</label>
+          <input class="form-control" id="senha" name="senha" type="password" autocomplete="current-password"
+            maxlength="72" required>
+        </div>
+
+        <button class="btn btn-marca btn-lg w-100" type="submit">Entrar</button>
+      </form>
+
+      <p class="text-center mt-4 mb-1">Ainda não tem cadastro?</p>
+      <p class="text-center mb-0">
+        <a href="/cadastro/aluno">Quero reforço</a> · <a href="/cadastro/voluntario">Quero ser voluntário</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/rodape') %>

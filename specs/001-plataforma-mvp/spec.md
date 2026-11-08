@@ -46,6 +46,8 @@ Transformar a sensibilização da campanha em ação: quem chega à plataforma c
 **RF-04: Login e logout.** Usuários entram com e-mail e senha.
 - Credenciais inválidas geram uma mensagem que não revela qual campo está errado.
 - Cada perfil só acessa as próprias áreas.
+- Depois de 10 tentativas que falham em 15 minutos, vindas do mesmo endereço, o login fica bloqueado até o fim desse prazo.
+- Após o login, cada perfil vai para sua área: aluno para a busca de horários, voluntário para os próprios horários e administrador para os voluntários pendentes.
 
 **RF-05: Aprovação de voluntários.** O administrador lista voluntários pendentes e os aprova ou recusa.
 - A recusa impede o voluntário de publicar horários.

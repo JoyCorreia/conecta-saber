@@ -1,6 +1,8 @@
 const { Router } = require('express');
 const campanhaController = require('../controllers/campanhaController');
 const cadastroController = require('../controllers/cadastroController');
+const autenticacaoController = require('../controllers/autenticacaoController');
+const { limiteLogin } = require('../middlewares/limiteLogin');
 const { regrasAluno, regrasVoluntario } = require('../validators/cadastro');
 
 const router = Router();
@@ -11,5 +13,9 @@ router.get('/cadastro/aluno', cadastroController.formulario('aluno'));
 router.post('/cadastro/aluno', regrasAluno, cadastroController.cadastrar('aluno'));
 router.get('/cadastro/voluntario', cadastroController.formulario('voluntario'));
 router.post('/cadastro/voluntario', regrasVoluntario, cadastroController.cadastrar('voluntario'));
+
+router.get('/login', autenticacaoController.formulario);
+router.post('/login', limiteLogin, autenticacaoController.entrar);
+router.post('/logout', autenticacaoController.sair);
 
 module.exports = router;

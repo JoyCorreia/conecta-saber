@@ -36,7 +36,7 @@ Tarefas marcadas com **(Joyce)** são feitas por quem entrega o projeto.
   Verificação: testes de e-mail repetido, menor sem responsável, menor com responsável e adulto.
 - [x] **T13** Implementar o cadastro de voluntário, com status `pendente`. **RF-03**
   Verificação: teste confirma o status inicial e a senha guardada como hash.
-- [ ] **T14** Implementar login e logout, com limite de tentativas. **RF-04**
+- [x] **T14** Implementar login e logout, com limite de tentativas. **RF-04**
   Verificação: testes de sucesso, mensagem genérica em falha, logout e limite de tentativas.
 - [ ] **T15** Implementar a lista de pendentes e a aprovação ou recusa de voluntários. **RF-05**
   Verificação: teste confirma a mudança de status e que outros perfis recebem 403.
