@@ -1,7 +1,7 @@
 const bcrypt = require('bcryptjs');
 const request = require('supertest');
 const app = require('../../src/app');
-const { Usuario, Voluntario } = require('../../src/models');
+const { Aluno, Usuario, Voluntario } = require('../../src/models');
 
 const SENHA = 'senha-de-teste';
 
@@ -12,9 +12,20 @@ async function criarUsuario(perfil, { nome = 'Usuária de Teste', email = `${per
   });
 }
 
-async function criarVoluntario({ nome, email, status = 'pendente' } = {}) {
+async function criarVoluntario({
+  nome, email, status = 'pendente', disciplinas = [],
+} = {}) {
   const usuario = await criarUsuario('voluntario', { nome, email });
-  await Voluntario.create({ usuarioId: usuario.id, apresentacao: `Apresentação de ${usuario.nome}.`, status });
+  const voluntario = await Voluntario.create({
+    usuarioId: usuario.id, apresentacao: `Apresentação de ${usuario.nome}.`, status,
+  });
+  if (disciplinas.length > 0) await voluntario.setDisciplinas(disciplinas);
+  return usuario;
+}
+
+async function criarAluno({ nome, email } = {}) {
+  const usuario = await criarUsuario('aluno', { nome, email });
+  await Aluno.create({ usuarioId: usuario.id, dataNascimento: '2000-01-01', serie: 'EJA (Educação de Jovens e Adultos)' });
   return usuario;
 }
 
@@ -25,4 +36,6 @@ async function entrarComo(usuario) {
   return agente;
 }
 
-module.exports = { criarUsuario, criarVoluntario, entrarComo };
+module.exports = {
+  criarUsuario, criarVoluntario, criarAluno, entrarComo,
+};

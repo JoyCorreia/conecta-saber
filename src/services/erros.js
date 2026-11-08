@@ -7,4 +7,12 @@ class ErroValidacao extends Error {
   }
 }
 
-module.exports = { ErroValidacao };
+// A ação existe para o perfil, mas não está liberada para este usuário (por exemplo, voluntário não aprovado).
+class ErroAcesso extends Error {
+  constructor(mensagem) {
+    super(mensagem);
+    this.name = 'ErroAcesso';
+  }
+}
+
+module.exports = { ErroValidacao, ErroAcesso };

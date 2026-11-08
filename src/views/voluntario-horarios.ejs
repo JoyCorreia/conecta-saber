@@ -1,0 +1,103 @@
+<%- include('partials/cabecalho') %>
+
+<section class="container py-5">
+  <h1 class="h2 fw-bold">Meus horários</h1>
+
+  <% if (avisoStatus) { %>
+    <p class="alert alert-warning mt-3" role="status"><%= avisoStatus %></p>
+  <% } else { %>
+    <p class="mb-4">Publique os horários em que você pode dar reforço. Os alunos verão os horários livres das suas disciplinas.</p>
+
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="card">
+          <div class="card-body">
+            <h2 class="h5 fw-bold mb-3">Novo horário</h2>
+            <form method="post" action="/voluntario/horarios" novalidate>
+              <div class="mb-3">
+                <label class="form-label" for="disciplinaId">Disciplina</label>
+                <select class="form-select<%= erros.disciplinaId ? ' is-invalid' : '' %>" id="disciplinaId" name="disciplinaId" required
+                  <% if (erros.disciplinaId) { %>aria-invalid="true" aria-describedby="erro-disciplinaId"<% } %>>
+                  <% if (voluntario.disciplinas.length !== 1) { %><option value="">Escolha a disciplina</option><% } %>
+                  <% voluntario.disciplinas.forEach((disciplina) => { %>
+                    <option value="<%= disciplina.id %>" <%= String(valores.disciplinaId) === String(disciplina.id) ? 'selected' : '' %>><%= disciplina.nome %></option>
+                  <% }) %>
+                </select>
+                <% if (erros.disciplinaId) { %><div class="invalid-feedback" id="erro-disciplinaId"><%= erros.disciplinaId %></div><% } %>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-sm-7">
+                  <label class="form-label" for="data">Data</label>
+                  <input class="form-control<%= erros.data ? ' is-invalid' : '' %>" id="data" name="data" type="date"
+                    min="<%= hoje %>" required value="<%= valores.data || '' %>"
+                    <% if (erros.data) { %>aria-invalid="true" aria-describedby="erro-data"<% } %>>
+                  <% if (erros.data) { %><div class="invalid-feedback" id="erro-data"><%= erros.data %></div><% } %>
+                </div>
+                <div class="col-sm-5">
+                  <label class="form-label" for="hora">Início</label>
+                  <input class="form-control<%= erros.hora ? ' is-invalid' : '' %>" id="hora" name="hora" type="time"
+                    required value="<%= valores.hora || '' %>"
+                    <% if (erros.hora) { %>aria-invalid="true" aria-describedby="erro-hora"<% } %>>
+                  <% if (erros.hora) { %><div class="invalid-feedback" id="erro-hora"><%= erros.hora %></div><% } %>
+                </div>
+              </div>
+              <p class="form-text mt-n2 mb-3">Horário de Brasília.</p>
+
+              <div class="mb-3">
+                <label class="form-label" for="duracaoMin">Duração</label>
+                <select class="form-select<%= erros.duracaoMin ? ' is-invalid' : '' %>" id="duracaoMin" name="duracaoMin" required
+                  <% if (erros.duracaoMin) { %>aria-invalid="true" aria-describedby="erro-duracaoMin"<% } %>>
+                  <% duracoes.forEach((duracao) => { %>
+                    <option value="<%= duracao.minutos %>" <%= String(valores.duracaoMin || 60) === String(duracao.minutos) ? 'selected' : '' %>><%= duracao.rotulo %></option>
+                  <% }) %>
+                </select>
+                <% if (erros.duracaoMin) { %><div class="invalid-feedback" id="erro-duracaoMin"><%= erros.duracaoMin %></div><% } %>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label" for="linkSala">Link da sala online</label>
+                <input class="form-control<%= erros.linkSala ? ' is-invalid' : '' %>" id="linkSala" name="linkSala" type="url"
+                  maxlength="500" required placeholder="https://meet.google.com/..." value="<%= valores.linkSala || '' %>"
+                  aria-describedby="<%= erros.linkSala ? 'erro-linkSala ' : '' %>ajuda-linkSala"
+                  <% if (erros.linkSala) { %>aria-invalid="true"<% } %>>
+                <div class="form-text" id="ajuda-linkSala">Só o aluno que reservar o horário verá este link.</div>
+                <% if (erros.linkSala) { %><div class="invalid-feedback" id="erro-linkSala"><%= erros.linkSala %></div><% } %>
+              </div>
+
+              <button class="btn btn-marca w-100" type="submit">Publicar horário</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <h2 class="h5 fw-bold mb-3">Próximos horários</h2>
+        <% if (horarios.length === 0) { %>
+          <p class="alert alert-light border" role="status">Você ainda não tem horários publicados.</p>
+        <% } else { %>
+          <ul class="list-group">
+            <% horarios.forEach((horario) => { const reservado = horario.sessoes.length > 0; %>
+              <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
+                <div>
+                  <p class="fw-bold mb-1"><%= horario.disciplina.nome %></p>
+                  <p class="mb-1"><%= formatarPeriodo(horario.inicio, horario.fim) %></p>
+                  <span class="badge <%= reservado ? 'text-bg-primary' : 'text-bg-light border' %>"><%= reservado ? 'Reservado' : 'Livre' %></span>
+                </div>
+                <% if (!reservado) { %>
+                  <form method="post" action="/voluntario/horarios/<%= horario.id %>/remover">
+                    <button class="btn btn-outline-danger btn-sm" type="submit">
+                      Remover <span class="visually-hidden">horário de <%= formatarPeriodo(horario.inicio, horario.fim) %></span>
+                    </button>
+                  </form>
+                <% } %>
+              </li>
+            <% }) %>
+          </ul>
+        <% } %>
+      </div>
+    </div>
+  <% } %>
+</section>
+
+<%- include('partials/rodape') %>

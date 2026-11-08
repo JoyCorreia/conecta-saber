@@ -58,6 +58,9 @@ Transformar a sensibilização da campanha em ação: quem chega à plataforma c
 **RF-06: Publicação de horários.** O voluntário aprovado publica horários com disciplina, data, hora, duração e link da sala online.
 - Não aceita data passada nem sobreposição com outro horário do mesmo voluntário.
 - O voluntário pode remover um horário que ainda não foi reservado.
+- A disciplina do horário é uma das que o voluntário ensina, e a duração é escolhida em uma lista: 30, 45, 60, 90 ou 120 minutos.
+- O link da sala começa com `https://`.
+- O voluntário vê e remove apenas os próprios horários.
 
 **RF-07: Agendamento.** O aluno busca horários livres por disciplina e reserva um deles.
 - Cada horário aceita um aluno; duas reservas simultâneas não podem ser confirmadas para o mesmo horário.
