@@ -64,7 +64,8 @@ Transformar a sensibilização da campanha em ação: quem chega à plataforma c
 
 **RF-07: Agendamento.** O aluno busca horários livres por disciplina e reserva um deles.
 - Cada horário aceita um aluno; duas reservas simultâneas não podem ser confirmadas para o mesmo horário.
-- O link da sala só aparece para o aluno e o voluntário da sessão.
+- O link da sala só aparece para o aluno e o voluntário da sessão, em "Minhas sessões", enquanto ela está agendada e não terminou.
+- Em "Minhas sessões", cada usuário vê apenas as próprias sessões, separadas em próximas e histórico; sessão agendada cujo horário já terminou aparece como "aguardando registro".
 - A busca mostra disciplina, data, horário e nome do voluntário; sem disciplina escolhida, lista os horários livres de todas.
 
 **RF-08: Cancelamento.** Aluno ou voluntário cancela uma sessão futura.

@@ -1,0 +1,33 @@
+<%- include('partials/cabecalho') %>
+
+<section class="container py-5">
+  <h1 class="h2 fw-bold">Minhas sessões</h1>
+  <p class="mb-4">
+    <% if (perfil === 'aluno') { %>
+      Sessões de reforço que você reservou. Na hora marcada, use o link para entrar na sala online.
+    <% } else { %>
+      Sessões reservadas pelos alunos nos seus horários. Na hora marcada, use o link para entrar na sala online.
+    <% } %>
+  </p>
+
+  <h2 class="h5 fw-bold mb-3">Próximas</h2>
+  <% if (proximas.length === 0) { %>
+    <p class="alert alert-light border" role="status">
+      Nenhuma sessão agendada.
+      <% if (perfil === 'aluno') { %><a href="/horarios">Buscar horários livres</a>.<% } else { %><a href="/voluntario/horarios">Publicar horários</a>.<% } %>
+    </p>
+  <% } else { %>
+    <ul class="list-group mb-4">
+      <% proximas.forEach((item) => { %><%- include('partials/sessao-item', { item }) %><% }) %>
+    </ul>
+  <% } %>
+
+  <% if (historico.length > 0) { %>
+    <h2 class="h5 fw-bold mt-5 mb-3">Histórico</h2>
+    <ul class="list-group">
+      <% historico.forEach((item) => { %><%- include('partials/sessao-item', { item }) %><% }) %>
+    </ul>
+  <% } %>
+</section>
+
+<%- include('partials/rodape') %>

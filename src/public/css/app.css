@@ -46,3 +46,10 @@ button:focus-visible {
 .texto-livre {
   white-space: pre-line;
 }
+
+/* Situação da sessão (RF-07 a RF-09), com contraste suficiente sobre o fundo. */
+.situacao-agendada { background: #0b5ed7; color: #fff; }
+.situacao-aguardando { background: #ffc107; color: #1a1a1a; }
+.situacao-realizada { background: #146c43; color: #fff; }
+.situacao-falta { background: #6c757d; color: #fff; }
+.situacao-cancelada { background: #f8f9fa; color: #495057; border: 1px solid #adb5bd; }

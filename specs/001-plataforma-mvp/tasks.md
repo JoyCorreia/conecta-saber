@@ -49,7 +49,7 @@ Tarefas marcadas com **(Joyce)** são feitas por quem entrega o projeto.
   Verificação: testes de voluntário não aprovado, data passada, sobreposição, link sem `https://`, remoção de horário reservado e horário de outro voluntário.
 - [x] **T18** Implementar a busca de horários livres por disciplina e a reserva. **RF-07**
   Verificação: teste com duas reservas simultâneas confirma só uma; outro teste confirma que o link da sala aparece apenas para os participantes.
-- [ ] **T19** Implementar a tela "minhas sessões" para aluno e voluntário. **RF-07, RF-08, RF-09**
+- [x] **T19** Implementar a tela "minhas sessões" para aluno e voluntário. **RF-07, RF-08, RF-09**
   Verificação: teste confirma que cada usuário vê apenas as próprias sessões.
 - [ ] **T20** Implementar o cancelamento por aluno e por voluntário. **RF-08**
   Verificação: testes confirmam que o horário volta a ficar livre, ou deixa de ser oferecido, conforme quem cancela, e que sessão passada não é cancelada.

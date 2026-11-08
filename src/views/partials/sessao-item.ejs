@@ -1,0 +1,25 @@
+<%# Uma sessão da lista. Recebe `item` ({ sessao, situacao }), `perfil`, `rotulos` e `formatarPeriodo`. %>
+<% const { sessao, situacao } = item; const horario = sessao.horario; %>
+<li class="list-group-item py-3">
+  <div class="d-flex flex-wrap justify-content-between gap-2">
+    <div>
+      <p class="fw-bold mb-1"><%= horario.disciplina.nome %></p>
+      <p class="mb-1"><%= formatarPeriodo(horario.inicio, horario.fim) %></p>
+      <p class="small text-secondary mb-0">
+        <% if (perfil === 'aluno') { %>Com <%= horario.voluntario.usuario.nome %><% } else { %>Aluno: <%= sessao.aluno.usuario.nome %><% } %>
+      </p>
+    </div>
+    <div>
+      <span class="badge situacao-<%= situacao %>"><%= rotulos[situacao] %></span>
+    </div>
+  </div>
+  <% if (situacao === 'agendada') { %>
+    <%# RF-07: o link da sala só é exibido aos participantes, e apenas enquanto a sessão está agendada. %>
+    <p class="mt-2 mb-0">
+      <a class="btn btn-outline-dark btn-sm" href="<%= horario.linkSala %>" target="_blank" rel="noopener noreferrer">
+        Entrar na sala online <span class="visually-hidden">(abre em nova aba)</span>
+      </a>
+      <span class="small text-secondary ms-2 text-break"><%= horario.linkSala %></span>
+    </p>
+  <% } %>
+</li>

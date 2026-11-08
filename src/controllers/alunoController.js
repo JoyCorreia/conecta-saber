@@ -28,7 +28,7 @@ async function reservar(req, res) {
     return res.redirect(`/horarios${filtro}`);
   }
 
-  req.session.sucesso = 'Sessão reservada! O link da sala está nos detalhes da sessão.';
+  req.session.sucesso = 'Sessão reservada! O link da sala está logo abaixo, em "Próximas".';
   return res.redirect('/sessoes');
 }
 
