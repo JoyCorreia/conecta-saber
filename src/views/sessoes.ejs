@@ -10,6 +10,14 @@
     <% } %>
   </p>
 
+  <% if (aguardando.length > 0) { %>
+    <h2 class="h5 fw-bold mb-2">Aguardando seu registro</h2>
+    <p class="small text-secondary">Informe se cada sessão aconteceu. Só as sessões realizadas contam nos indicadores da campanha.</p>
+    <ul class="list-group mb-5">
+      <% aguardando.forEach((item) => { %><%- include('partials/sessao-item', { item }) %><% }) %>
+    </ul>
+  <% } %>
+
   <h2 class="h5 fw-bold mb-3">Próximas</h2>
   <% if (proximas.length === 0) { %>
     <p class="alert alert-light border" role="status">

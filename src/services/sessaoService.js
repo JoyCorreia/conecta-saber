@@ -52,12 +52,43 @@ async function listarDoUsuario(usuario) {
 
   const agora = new Date();
   const comSituacao = sessoes.map((sessao) => ({ sessao, situacao: situacao(sessao, agora) }));
+  // O voluntário vê à parte as sessões que esperam o registro dele (RF-09);
+  // para o aluno, elas ficam no histórico.
+  const separarAguardando = usuario.perfil === 'voluntario';
 
   return {
     proximas: comSituacao.filter((s) => s.situacao === 'agendada'),
+    aguardando: separarAguardando ? comSituacao.filter((s) => s.situacao === 'aguardando') : [],
     // O histórico começa pelas mais recentes.
-    historico: comSituacao.filter((s) => s.situacao !== 'agendada').reverse(),
+    historico: comSituacao
+      .filter((s) => s.situacao !== 'agendada' && !(separarAguardando && s.situacao === 'aguardando'))
+      .reverse(),
   };
+}
+
+const RESULTADOS = ['realizada', 'falta'];
+
+// RF-09: o voluntário da sessão registra, depois do fim do horário, se ela foi
+// realizada ou se o aluno faltou. O registro é feito uma única vez.
+// Devolve 'registrada', 'antes-do-fim', 'nao-agendada', 'resultado-invalido' ou 'inexistente'.
+function registrar(usuario, sessaoId, resultado) {
+  return sequelize.transaction(async (transaction) => {
+    const encontrada = await Sessao.findByPk(sessaoId, { transaction });
+    if (!encontrada) return 'inexistente';
+
+    // Mesma ordem de travas do cancelamento: primeiro o horário, depois a sessão.
+    const horario = await Horario.findByPk(encontrada.horarioId, { lock: transaction.LOCK.UPDATE, transaction });
+    const sessao = await Sessao.findByPk(sessaoId, { lock: transaction.LOCK.UPDATE, transaction });
+
+    // Sessão de outro voluntário é tratada como inexistente.
+    if (horario.voluntarioId !== usuario.id) return 'inexistente';
+    if (!RESULTADOS.includes(resultado)) return 'resultado-invalido';
+    if (sessao.status !== 'agendada') return 'nao-agendada';
+    if (horario.fim > new Date()) return 'antes-do-fim';
+
+    await sessao.update({ status: resultado }, { transaction });
+    return 'registrada';
+  });
 }
 
 // RF-08: cancela uma sessão agendada que ainda não começou.
@@ -90,5 +121,5 @@ function cancelar(usuario, sessaoId) {
 }
 
 module.exports = {
-  listarDoUsuario, situacao, cancelar, ROTULOS,
+  listarDoUsuario, situacao, cancelar, registrar, ROTULOS,
 };

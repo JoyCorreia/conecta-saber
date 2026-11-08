@@ -53,7 +53,7 @@ Tarefas marcadas com **(Joyce)** são feitas por quem entrega o projeto.
   Verificação: teste confirma que cada usuário vê apenas as próprias sessões.
 - [x] **T20** Implementar o cancelamento por aluno e por voluntário. **RF-08**
   Verificação: testes confirmam que o horário volta a ficar livre, ou deixa de ser oferecido, conforme quem cancela, e que sessão passada não é cancelada.
-- [ ] **T21** Implementar o registro de sessão realizada ou falta. **RF-09**
+- [x] **T21** Implementar o registro de sessão realizada ou falta. **RF-09**
   Verificação: testes recusam registro antes do fim do horário e por outro voluntário.
 
 ## Sprint 4: indicadores e publicação (13 a 15/11)

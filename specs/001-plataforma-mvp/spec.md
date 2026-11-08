@@ -75,6 +75,7 @@ Transformar a sensibilização da campanha em ação: quem chega à plataforma c
 
 **RF-09: Registro de realização.** Depois do horário, o voluntário marca a sessão como realizada ou como falta do aluno.
 - Só sessões realizadas contam nos indicadores.
+- O registro é feito só pelo voluntário da sessão, depois do fim do horário, uma única vez; sessões canceladas não são registradas.
 
 ### Indicadores
 

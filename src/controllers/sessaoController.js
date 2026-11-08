@@ -3,12 +3,13 @@ const { paginaNaoEncontrada } = require('../middlewares/erros');
 const { formatarPeriodo } = require('../utils/datas');
 
 async function minhasSessoes(req, res) {
-  const { proximas, historico } = await sessaoService.listarDoUsuario(req.session.usuario);
+  const { proximas, aguardando, historico } = await sessaoService.listarDoUsuario(req.session.usuario);
 
   res.render('sessoes', {
     titulo: 'Minhas sessões',
     perfil: req.session.usuario.perfil,
     proximas,
+    aguardando,
     historico,
     rotulos: sessaoService.ROTULOS,
     formatarPeriodo,
@@ -34,4 +35,27 @@ async function cancelar(req, res) {
   return res.redirect('/sessoes');
 }
 
-module.exports = { minhasSessoes, cancelar };
+const MENSAGENS_REGISTRO = {
+  'antes-do-fim': 'O registro só pode ser feito depois do fim do horário da sessão.',
+  'nao-agendada': 'Esta sessão já foi registrada ou cancelada e não pode ser alterada.',
+  'resultado-invalido': 'Escolha se a sessão foi realizada ou se o aluno faltou.',
+};
+
+async function registrar(req, res) {
+  if (!/^\d+$/.test(req.params.id)) return paginaNaoEncontrada(req, res);
+
+  const { resultado } = req.body;
+  const situacao = await sessaoService.registrar(req.session.usuario, Number(req.params.id), resultado);
+
+  if (situacao === 'inexistente') return paginaNaoEncontrada(req, res);
+  if (situacao === 'registrada') {
+    req.session.sucesso = resultado === 'realizada'
+      ? 'Sessão registrada como realizada. Obrigado por ajudar!'
+      : 'Falta do aluno registrada.';
+  } else {
+    req.session.erro = MENSAGENS_REGISTRO[situacao];
+  }
+  return res.redirect('/sessoes');
+}
+
+module.exports = { minhasSessoes, cancelar, registrar };

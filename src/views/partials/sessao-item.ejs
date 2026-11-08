@@ -33,4 +33,16 @@
       </form>
     <% } %>
   <% } %>
+  <% if (situacao === 'aguardando' && perfil === 'voluntario') { %>
+    <%# RF-09: só sessões realizadas contam nos indicadores da campanha. %>
+    <form class="d-flex flex-wrap align-items-center gap-2 mt-2" method="post" action="/sessoes/<%= sessao.id %>/registrar">
+      <span class="small">A sessão aconteceu?</span>
+      <button class="btn btn-success btn-sm" type="submit" name="resultado" value="realizada">
+        Sim, foi realizada <span class="visually-hidden">(<%= horario.disciplina.nome %>, <%= formatarPeriodo(horario.inicio, horario.fim) %>)</span>
+      </button>
+      <button class="btn btn-outline-secondary btn-sm" type="submit" name="resultado" value="falta">
+        Não, o aluno faltou <span class="visually-hidden">(<%= horario.disciplina.nome %>, <%= formatarPeriodo(horario.inicio, horario.fim) %>)</span>
+      </button>
+    </form>
+  <% } %>
 </li>
