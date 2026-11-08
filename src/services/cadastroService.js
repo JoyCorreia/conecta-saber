@@ -5,8 +5,8 @@ const {
   sequelize, Usuario, Aluno, Voluntario, Disciplina,
 } = require('../models');
 const { ErroValidacao } = require('./erros');
+const { FUSO } = require('../utils/datas');
 
-const FUSO = 'America/Sao_Paulo';
 const CUSTO_HASH = 12;
 const EMAIL_REPETIDO = 'Este e-mail já está cadastrado. Entre com sua senha ou use outro e-mail.';
 

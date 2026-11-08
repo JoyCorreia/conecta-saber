@@ -3,6 +3,7 @@ const { Disciplina } = require('../models');
 const cadastroService = require('../services/cadastroService');
 const { ErroValidacao } = require('../services/erros');
 const { SERIES } = require('../validators/cadastro');
+const { hojeNoFormulario } = require('../utils/datas');
 
 const FORMULARIOS = {
   aluno: {
@@ -29,7 +30,7 @@ async function renderizar(res, tipo, { valores = {}, erros = {} } = {}) {
     titulo: FORMULARIOS[tipo].titulo,
     disciplinas: await Disciplina.findAll({ order: [['nome', 'ASC']] }),
     series: SERIES,
-    hoje: new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' }),
+    hoje: hojeNoFormulario(),
     valores,
     erros,
   });

@@ -1,5 +1,6 @@
 const { body } = require('express-validator');
 const { DateTime } = require('luxon');
+const { FUSO } = require('../utils/datas');
 
 const SERIES = [
   '1º ano do Ensino Fundamental',
@@ -42,8 +43,8 @@ const regrasAluno = [
     .isISO8601({ strict: true }).withMessage('Informe a data de nascimento.')
     .bail()
     .custom((valor) => {
-      const data = DateTime.fromISO(valor, { zone: 'America/Sao_Paulo' });
-      return data.year >= 1900 && data <= DateTime.now().setZone('America/Sao_Paulo');
+      const data = DateTime.fromISO(valor, { zone: FUSO });
+      return data.year >= 1900 && data <= DateTime.now().setZone(FUSO);
     }).withMessage('Informe uma data de nascimento válida.'),
   body('serie').isIn(SERIES).withMessage('Escolha a série na lista.'),
   body('responsavelNome').trim()

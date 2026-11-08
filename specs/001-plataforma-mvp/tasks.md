@@ -43,7 +43,7 @@ Tarefas marcadas com **(Joyce)** são feitas por quem entrega o projeto.
 
 ## Sprint 3: sessões de reforço (09 a 12/11)
 
-- [ ] **T16** Implementar a conversão de horários para o fuso de Brasília. **RNF-03**
+- [x] **T16** Implementar a conversão de horários para o fuso de Brasília. **RNF-03**
   Verificação: teste de ida e volta entre o formulário, o banco e a exibição.
 - [ ] **T17** Implementar a publicação, listagem e remoção de horários. **RF-06**
   Verificação: testes de voluntário não aprovado, data passada, sobreposição, link sem `https://`, remoção de horário reservado e horário de outro voluntário.
