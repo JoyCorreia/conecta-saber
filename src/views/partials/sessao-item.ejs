@@ -21,5 +21,16 @@
       </a>
       <span class="small text-secondary ms-2 text-break"><%= horario.linkSala %></span>
     </p>
+    <% if (horario.inicio > new Date()) { %>
+      <%# RF-08: o aviso de confirmação muda conforme quem cancela. %>
+      <form class="mt-2" method="post" action="/sessoes/<%= sessao.id %>/cancelar"
+        data-confirmar="<%= perfil === 'aluno'
+          ? 'Cancelar esta sessão? O horário ficará livre para outros alunos.'
+          : 'Cancelar esta sessão? O horário deixará de ser oferecido.' %>">
+        <button class="btn btn-link btn-sm text-danger p-0" type="submit">
+          Cancelar sessão <span class="visually-hidden">de <%= horario.disciplina.nome %>, <%= formatarPeriodo(horario.inicio, horario.fim) %></span>
+        </button>
+      </form>
+    <% } %>
   <% } %>
 </li>

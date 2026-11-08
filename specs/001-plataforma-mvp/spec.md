@@ -71,6 +71,7 @@ Transformar a sensibilização da campanha em ação: quem chega à plataforma c
 **RF-08: Cancelamento.** Aluno ou voluntário cancela uma sessão futura.
 - Se o aluno cancelar, o horário volta a ficar livre.
 - Se o voluntário cancelar, o horário deixa de ser oferecido.
+- Só é cancelada sessão agendada que ainda não começou, e somente por um dos seus participantes; a tela pede confirmação antes.
 
 **RF-09: Registro de realização.** Depois do horário, o voluntário marca a sessão como realizada ou como falta do aluno.
 - Só sessões realizadas contam nos indicadores.

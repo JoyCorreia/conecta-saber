@@ -1,5 +1,5 @@
 const {
-  Aluno, Disciplina, Horario, Sessao, Usuario, Voluntario,
+  sequelize, Aluno, Disciplina, Horario, Sessao, Usuario, Voluntario,
 } = require('../models');
 
 const ROTULOS = {
@@ -60,4 +60,35 @@ async function listarDoUsuario(usuario) {
   };
 }
 
-module.exports = { listarDoUsuario, situacao, ROTULOS };
+// RF-08: cancela uma sessão agendada que ainda não começou.
+// Se o aluno cancela, o horário volta a ficar livre; se o voluntário cancela,
+// o horário deixa de ser oferecido, na mesma transação.
+// O horário é travado antes da sessão, na mesma ordem usada pela reserva e pela
+// remoção de horários, para evitar impasse entre transações.
+// Devolve 'cancelada', 'passada', 'nao-agendada' ou 'inexistente'.
+function cancelar(usuario, sessaoId) {
+  return sequelize.transaction(async (transaction) => {
+    const encontrada = await Sessao.findByPk(sessaoId, { transaction });
+    if (!encontrada) return 'inexistente';
+
+    const horario = await Horario.findByPk(encontrada.horarioId, { lock: transaction.LOCK.UPDATE, transaction });
+    const sessao = await Sessao.findByPk(sessaoId, { lock: transaction.LOCK.UPDATE, transaction });
+
+    const participa = usuario.perfil === 'aluno'
+      ? sessao.alunoId === usuario.id
+      : horario.voluntarioId === usuario.id;
+    // Sessão de outra pessoa é tratada como inexistente, sem revelar que ela existe.
+    if (!participa) return 'inexistente';
+
+    if (sessao.status !== 'agendada') return 'nao-agendada';
+    if (horario.inicio <= new Date()) return 'passada';
+
+    await sessao.update({ status: 'cancelada' }, { transaction });
+    if (usuario.perfil === 'voluntario') await horario.update({ ativo: false }, { transaction });
+    return 'cancelada';
+  });
+}
+
+module.exports = {
+  listarDoUsuario, situacao, cancelar, ROTULOS,
+};

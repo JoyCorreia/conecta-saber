@@ -28,6 +28,7 @@ router.get('/horarios', exigirPerfil('aluno'), alunoController.buscarHorarios);
 router.post('/horarios/:id/reservar', exigirPerfil('aluno'), alunoController.reservar);
 
 router.get('/sessoes', exigirPerfil('aluno', 'voluntario'), sessaoController.minhasSessoes);
+router.post('/sessoes/:id/cancelar', exigirPerfil('aluno', 'voluntario'), sessaoController.cancelar);
 
 router.get('/voluntario/horarios', exigirPerfil('voluntario'), voluntarioController.pagina);
 router.post('/voluntario/horarios', exigirPerfil('voluntario'), regrasHorario, voluntarioController.publicar);
