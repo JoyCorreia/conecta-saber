@@ -1,0 +1,81 @@
+<%- include('partials/cabecalho') %>
+
+<section class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <h1 class="h2 fw-bold">Quero reforço</h1>
+      <p class="mb-4">
+        Cadastre-se para encontrar voluntários e reservar sessões online de reforço escolar gratuito.
+        Pedimos só os dados necessários para organizar as sessões.
+      </p>
+
+      <form method="post" action="/cadastro/aluno" novalidate>
+        <%- include('partials/campos-conta') %>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label class="form-label" for="dataNascimento">Data de nascimento</label>
+            <input class="form-control<%= erros.dataNascimento ? ' is-invalid' : '' %>" id="dataNascimento"
+              name="dataNascimento" type="date" max="<%= hoje %>" required autocomplete="bday"
+              value="<%= valores.dataNascimento || '' %>"
+              <% if (erros.dataNascimento) { %>aria-invalid="true" aria-describedby="erro-dataNascimento"<% } %>>
+            <% if (erros.dataNascimento) { %><div class="invalid-feedback" id="erro-dataNascimento"><%= erros.dataNascimento %></div><% } %>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="serie">Série</label>
+            <select class="form-select<%= erros.serie ? ' is-invalid' : '' %>" id="serie" name="serie" required
+              <% if (erros.serie) { %>aria-invalid="true" aria-describedby="erro-serie"<% } %>>
+              <option value="">Escolha a série</option>
+              <% series.forEach((serie) => { %>
+                <option <%= valores.serie === serie ? 'selected' : '' %>><%= serie %></option>
+              <% }) %>
+            </select>
+            <% if (erros.serie) { %><div class="invalid-feedback" id="erro-serie"><%= erros.serie %></div><% } %>
+          </div>
+        </div>
+
+        <%- include('partials/campo-disciplinas', { legenda: 'Em quais disciplinas você precisa de reforço?' }) %>
+
+        <fieldset class="border rounded p-3 mb-4" id="responsavel">
+          <legend class="float-none w-auto px-2 fs-6 fw-bold mb-0">Responsável</legend>
+          <p class="small text-secondary">
+            Obrigatório para menores de 18 anos. Usamos estes dados apenas para registrar a autorização do responsável.
+          </p>
+
+          <div class="mb-3">
+            <label class="form-label" for="responsavelNome">Nome do responsável</label>
+            <input class="form-control<%= erros.responsavelNome ? ' is-invalid' : '' %>" id="responsavelNome"
+              name="responsavelNome" type="text" maxlength="120" value="<%= valores.responsavelNome || '' %>"
+              <% if (erros.responsavelNome) { %>aria-invalid="true" aria-describedby="erro-responsavelNome"<% } %>>
+            <% if (erros.responsavelNome) { %><div class="invalid-feedback" id="erro-responsavelNome"><%= erros.responsavelNome %></div><% } %>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="responsavelEmail">E-mail do responsável</label>
+            <input class="form-control<%= erros.responsavelEmail ? ' is-invalid' : '' %>" id="responsavelEmail"
+              name="responsavelEmail" type="email" maxlength="160" value="<%= valores.responsavelEmail || '' %>"
+              <% if (erros.responsavelEmail) { %>aria-invalid="true" aria-describedby="erro-responsavelEmail"<% } %>>
+            <% if (erros.responsavelEmail) { %><div class="invalid-feedback" id="erro-responsavelEmail"><%= erros.responsavelEmail %></div><% } %>
+          </div>
+
+          <div class="form-check">
+            <input class="form-check-input<%= erros.consentimento ? ' is-invalid' : '' %>" type="checkbox"
+              id="consentimento" name="consentimento" value="sim" <%= valores.consentimento === 'sim' ? 'checked' : '' %>
+              <% if (erros.consentimento) { %>aria-invalid="true" aria-describedby="erro-consentimento"<% } %>>
+            <label class="form-check-label" for="consentimento">
+              Declaro que o responsável informado autoriza este cadastro e o uso destes dados pelo Conecta Saber,
+              somente para organizar as sessões de reforço (LGPD, art. 14).
+            </label>
+            <% if (erros.consentimento) { %><div class="invalid-feedback" id="erro-consentimento"><%= erros.consentimento %></div><% } %>
+          </div>
+        </fieldset>
+
+        <button class="btn btn-marca btn-lg w-100" type="submit">Criar cadastro</button>
+        <p class="text-center mt-3 mb-0">Já tem cadastro? <a href="/login">Entre aqui</a>.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script src="/js/cadastro-aluno.js"></script>
+<%- include('partials/rodape') %>

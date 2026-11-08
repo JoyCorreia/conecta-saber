@@ -1,0 +1,35 @@
+<%# Nome, e-mail e senha, comuns aos cadastros. Recebe `valores` e `erros`. %>
+<div class="mb-3">
+  <label class="form-label" for="nome">Nome completo</label>
+  <input class="form-control<%= erros.nome ? ' is-invalid' : '' %>" id="nome" name="nome" type="text"
+    autocomplete="name" maxlength="120" required value="<%= valores.nome || '' %>"
+    <% if (erros.nome) { %>aria-invalid="true" aria-describedby="erro-nome"<% } %>>
+  <% if (erros.nome) { %><div class="invalid-feedback" id="erro-nome"><%= erros.nome %></div><% } %>
+</div>
+
+<div class="mb-3">
+  <label class="form-label" for="email">E-mail</label>
+  <input class="form-control<%= erros.email ? ' is-invalid' : '' %>" id="email" name="email" type="email"
+    autocomplete="email" maxlength="160" required value="<%= valores.email || '' %>"
+    <% if (erros.email) { %>aria-invalid="true" aria-describedby="erro-email"<% } %>>
+  <% if (erros.email) { %><div class="invalid-feedback" id="erro-email"><%= erros.email %></div><% } %>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-6">
+    <label class="form-label" for="senha">Senha</label>
+    <input class="form-control<%= erros.senha ? ' is-invalid' : '' %>" id="senha" name="senha" type="password"
+      autocomplete="new-password" minlength="8" maxlength="72" required
+      aria-describedby="<%= erros.senha ? 'erro-senha ' : '' %>ajuda-senha"
+      <% if (erros.senha) { %>aria-invalid="true"<% } %>>
+    <div class="form-text" id="ajuda-senha">Pelo menos 8 caracteres.</div>
+    <% if (erros.senha) { %><div class="invalid-feedback" id="erro-senha"><%= erros.senha %></div><% } %>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label" for="confirmacaoSenha">Confirme a senha</label>
+    <input class="form-control<%= erros.confirmacaoSenha ? ' is-invalid' : '' %>" id="confirmacaoSenha"
+      name="confirmacaoSenha" type="password" autocomplete="new-password" maxlength="72" required
+      <% if (erros.confirmacaoSenha) { %>aria-invalid="true" aria-describedby="erro-confirmacaoSenha"<% } %>>
+    <% if (erros.confirmacaoSenha) { %><div class="invalid-feedback" id="erro-confirmacaoSenha"><%= erros.confirmacaoSenha %></div><% } %>
+  </div>
+</div>

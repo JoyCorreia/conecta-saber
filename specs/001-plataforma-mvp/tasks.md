@@ -32,7 +32,7 @@ Tarefas marcadas com **(Joyce)** são feitas por quem entrega o projeto.
 - [ ] **T10** (Joyce) Revisar o protótipo das 9 telas no Figma até 08/11.
 - [x] **T11** Implementar sessão no PostgreSQL e os middlewares de autenticação e perfil. **RF-04**
   Verificação: teste recebe redirecionamento sem login e 403 com perfil errado.
-- [ ] **T12** Implementar o cadastro de aluno, com a regra de menor de 18 anos e o registro do consentimento. **RF-02**
+- [x] **T12** Implementar o cadastro de aluno, com a regra de menor de 18 anos e o registro do consentimento. **RF-02**
   Verificação: testes de e-mail repetido, menor sem responsável, menor com responsável e adulto.
 - [ ] **T13** Implementar o cadastro de voluntário, com status `pendente`. **RF-03**
   Verificação: teste confirma o status inicial e a senha guardada como hash.

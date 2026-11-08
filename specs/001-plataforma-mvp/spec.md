@@ -34,6 +34,9 @@ Transformar a sensibilização da campanha em ação: quem chega à plataforma c
 **RF-02: Cadastro de aluno.** Coleta nome, e-mail, senha, data de nascimento, série e disciplinas de interesse.
 - E-mail repetido é recusado com mensagem clara.
 - Se a data de nascimento indicar menor de 18 anos, nome e e-mail do responsável e o aceite de consentimento são obrigatórios.
+- Para maiores de 18 anos, os dados do responsável não são guardados.
+- A senha tem de 8 a 72 caracteres e é digitada duas vezes, já que não há recuperação automática de senha.
+- A série é escolhida em uma lista: 1º ao 9º ano do Ensino Fundamental, 1ª à 3ª série do Ensino Médio ou EJA.
 
 **RF-03: Cadastro de voluntário.** Coleta nome, e-mail, senha, disciplinas que ensina e uma breve apresentação.
 - O voluntário começa com status "pendente" e só publica horários depois de aprovado.

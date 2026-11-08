@@ -1,0 +1,18 @@
+<%# Escolha de disciplinas. Recebe `disciplinas`, `valores`, `erros` e `legenda`. %>
+<% const escolhidas = [].concat(valores.disciplinas || []).map(String); %>
+<fieldset class="mb-3" <% if (erros.disciplinas) { %>aria-describedby="erro-disciplinas"<% } %>>
+  <legend class="form-label fs-6"><%= legenda %></legend>
+  <div class="row row-cols-2 row-cols-md-3 g-2">
+    <% disciplinas.forEach((disciplina) => { %>
+      <div class="col">
+        <div class="form-check">
+          <input class="form-check-input<%= erros.disciplinas ? ' is-invalid' : '' %>" type="checkbox"
+            name="disciplinas" id="disciplina-<%= disciplina.id %>" value="<%= disciplina.id %>"
+            <%= escolhidas.includes(String(disciplina.id)) ? 'checked' : '' %>>
+          <label class="form-check-label" for="disciplina-<%= disciplina.id %>"><%= disciplina.nome %></label>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+  <% if (erros.disciplinas) { %><div class="invalid-feedback d-block" id="erro-disciplinas"><%= erros.disciplinas %></div><% } %>
+</fieldset>
