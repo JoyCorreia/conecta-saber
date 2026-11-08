@@ -2,11 +2,11 @@ const assert = require('node:assert/strict');
 const { after, beforeEach, test } = require('node:test');
 const request = require('supertest');
 const app = require('../src/app');
-const { sequelize, Usuario, Voluntario } = require('../src/models');
-const { limparBanco } = require('./helpers/banco');
+const { Usuario, Voluntario } = require('../src/models');
+const { limparBanco, encerrar } = require('./helpers/banco');
 
 beforeEach(limparBanco);
-after(() => sequelize.close());
+after(encerrar);
 
 test('RF-01: a página da campanha abre sem login e chama para os cadastros', async () => {
   const resposta = await request(app).get('/').expect(200);

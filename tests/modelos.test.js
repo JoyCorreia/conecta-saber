@@ -3,7 +3,7 @@ const { after, beforeEach, test } = require('node:test');
 const {
   Aluno, Disciplina, Horario, Sessao, Usuario, Voluntario, sequelize,
 } = require('../src/models');
-const { limparBanco } = require('./helpers/banco');
+const { limparBanco, encerrar } = require('./helpers/banco');
 
 const INICIO = new Date('2030-03-04T14:00:00Z');
 
@@ -33,7 +33,7 @@ async function criarHorario(voluntario, inicio = INICIO) {
 }
 
 beforeEach(limparBanco);
-after(() => sequelize.close());
+after(encerrar);
 
 test('modelos: associações um-para-um, muitos-para-muitos e um-para-muitos', async () => {
   const voluntario = await criarVoluntario();

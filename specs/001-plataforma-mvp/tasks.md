@@ -30,7 +30,7 @@ Tarefas marcadas com **(Joyce)** são feitas por quem entrega o projeto.
 ## Sprint 2: cadastros e acesso (05 a 08/11)
 
 - [ ] **T10** (Joyce) Revisar o protótipo das 9 telas no Figma até 08/11.
-- [ ] **T11** Implementar sessão no PostgreSQL e os middlewares de autenticação e perfil. **RF-04**
+- [x] **T11** Implementar sessão no PostgreSQL e os middlewares de autenticação e perfil. **RF-04**
   Verificação: teste recebe redirecionamento sem login e 403 com perfil errado.
 - [ ] **T12** Implementar o cadastro de aluno, com a regra de menor de 18 anos e o registro do consentimento. **RF-02**
   Verificação: testes de e-mail repetido, menor sem responsável, menor com responsável e adulto.

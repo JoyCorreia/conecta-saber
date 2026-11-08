@@ -5,6 +5,13 @@ function paginaNaoEncontrada(req, res) {
   });
 }
 
+function acessoNegado(req, res) {
+  res.status(403).render('erro', {
+    titulo: 'Acesso negado',
+    mensagem: 'Esta área não está disponível para o seu perfil.',
+  });
+}
+
 // O Express só reconhece um tratador de erros com quatro parâmetros.
 // eslint-disable-next-line no-unused-vars
 function erroInterno(erro, req, res, next) {
@@ -15,4 +22,4 @@ function erroInterno(erro, req, res, next) {
   });
 }
 
-module.exports = { paginaNaoEncontrada, erroInterno };
+module.exports = { paginaNaoEncontrada, acessoNegado, erroInterno };

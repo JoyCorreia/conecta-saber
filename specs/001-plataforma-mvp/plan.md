@@ -85,7 +85,7 @@ erDiagram
 | `sessoes` | `id`, `horario_id`, `aluno_id`, `status` (agendada, realizada, falta, cancelada), `criado_em` |
 | `campanha` | Linha única: `meta_voluntarios`, `meta_alunos`, `meta_sessoes`, `meta_alcance`, `alcance_atual`, `atualizado_em` |
 
-A tabela `session`, de login, é criada pelo `connect-pg-simple`.
+A tabela `session`, de login, é usada pelo `connect-pg-simple` e criada por migration, para ficar versionada com o restante do esquema.
 
 ### Regras garantidas pelo banco
 
