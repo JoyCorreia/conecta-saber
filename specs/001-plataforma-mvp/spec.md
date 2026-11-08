@@ -51,6 +51,7 @@ Transformar a sensibilização da campanha em ação: quem chega à plataforma c
 
 **RF-05: Aprovação de voluntários.** O administrador lista voluntários pendentes e os aprova ou recusa.
 - A recusa impede o voluntário de publicar horários.
+- Só cadastros pendentes são avaliados; a decisão fica registrada com data e não é alterada pela tela.
 
 ### Sessões de reforço
 

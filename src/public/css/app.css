@@ -41,3 +41,8 @@ button:focus-visible {
   outline: 3px solid #1a1a1a;
   outline-offset: 2px;
 }
+
+/* Mantém as quebras de linha de textos digitados pelo usuário. */
+.texto-livre {
+  white-space: pre-line;
+}

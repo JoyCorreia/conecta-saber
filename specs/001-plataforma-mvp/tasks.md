@@ -38,7 +38,7 @@ Tarefas marcadas com **(Joyce)** são feitas por quem entrega o projeto.
   Verificação: teste confirma o status inicial e a senha guardada como hash.
 - [x] **T14** Implementar login e logout, com limite de tentativas. **RF-04**
   Verificação: testes de sucesso, mensagem genérica em falha, logout e limite de tentativas.
-- [ ] **T15** Implementar a lista de pendentes e a aprovação ou recusa de voluntários. **RF-05**
+- [x] **T15** Implementar a lista de pendentes e a aprovação ou recusa de voluntários. **RF-05**
   Verificação: teste confirma a mudança de status e que outros perfis recebem 403.
 
 ## Sprint 3: sessões de reforço (09 a 12/11)

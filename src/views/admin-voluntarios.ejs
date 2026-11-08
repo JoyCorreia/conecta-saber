@@ -1,0 +1,38 @@
+<%- include('partials/cabecalho') %>
+
+<section class="container py-5">
+  <h1 class="h2 fw-bold">Voluntários pendentes</h1>
+  <p class="mb-4">
+    Confira cada cadastro antes de aprovar. Só voluntários aprovados publicam horários, e a recusa impede a publicação.
+  </p>
+
+  <% if (pendentes.length === 0) { %>
+    <p class="alert alert-light border" role="status">Nenhum voluntário aguardando aprovação.</p>
+  <% } else { %>
+    <p class="text-secondary"><%= pendentes.length === 1 ? '1 cadastro aguardando' : `${pendentes.length} cadastros aguardando` %> avaliação.</p>
+    <ul class="list-unstyled d-grid gap-3">
+      <% pendentes.forEach((voluntario) => { %>
+        <li class="card">
+          <article class="card-body" aria-labelledby="voluntario-<%= voluntario.usuarioId %>">
+            <h2 class="h5 fw-bold mb-1" id="voluntario-<%= voluntario.usuarioId %>"><%= voluntario.usuario.nome %></h2>
+            <p class="small text-secondary mb-2">
+              <%= voluntario.usuario.email %> · cadastro em <%= formatarDataHora(voluntario.usuario.criadoEm) %>
+            </p>
+            <p class="mb-2"><strong>Disciplinas:</strong> <%= voluntario.disciplinas.map((d) => d.nome).join(', ') %></p>
+            <p class="mb-3 texto-livre"><%= voluntario.apresentacao %></p>
+            <div class="d-flex flex-wrap gap-2">
+              <form method="post" action="/admin/voluntarios/<%= voluntario.usuarioId %>/aprovar">
+                <button class="btn btn-success" type="submit">Aprovar <span class="visually-hidden"><%= voluntario.usuario.nome %></span></button>
+              </form>
+              <form method="post" action="/admin/voluntarios/<%= voluntario.usuarioId %>/recusar">
+                <button class="btn btn-outline-danger" type="submit">Recusar <span class="visually-hidden"><%= voluntario.usuario.nome %></span></button>
+              </form>
+            </div>
+          </article>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+</section>
+
+<%- include('partials/rodape') %>
