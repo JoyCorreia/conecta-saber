@@ -58,7 +58,7 @@ Tarefas marcadas com **(Joyce)** são feitas por quem entrega o projeto.
 
 ## Sprint 4: indicadores e publicação (13 a 15/11)
 
-- [ ] **T22** Implementar o service e o painel de indicadores comparados às metas. **RF-10**
+- [x] **T22** Implementar o service e o painel de indicadores comparados às metas. **RF-10**
   Verificação: teste cobre aluno com várias sessões contado uma vez, falta não contada e voluntário pendente não contado.
 - [ ] **T23** Implementar a administração de alcance e metas. **RF-11**
   Verificação: teste confirma a atualização e a validação de números negativos.
