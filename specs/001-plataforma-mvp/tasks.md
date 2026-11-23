@@ -62,7 +62,7 @@ Tarefas marcadas com **(Joyce)** são feitas por quem entrega o projeto.
   Verificação: teste cobre aluno com várias sessões contado uma vez, falta não contada e voluntário pendente não contado.
 - [x] **T23** Implementar a administração de alcance e metas. **RF-11**
   Verificação: teste confirma a atualização e a validação de números negativos.
-- [ ] **T24** Revisar responsividade, acessibilidade e textos em todas as telas. **RNF-01, RNF-02**
+- [x] **T24** Revisar responsividade, acessibilidade e textos em todas as telas. **RNF-01, RNF-02**
   Verificação: todas as telas percorridas em largura de celular e por teclado.
 - [ ] **T25** (Joyce) Criar o repositório no GitHub e as contas no Render e no Neon.
 - [ ] **T26** Conectar o repositório remoto e enviar o código.

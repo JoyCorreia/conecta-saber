@@ -31,18 +31,20 @@
                   <label class="form-label" for="data">Data</label>
                   <input class="form-control<%= erros.data ? ' is-invalid' : '' %>" id="data" name="data" type="date"
                     min="<%= hoje %>" required value="<%= valores.data || '' %>"
-                    <% if (erros.data) { %>aria-invalid="true" aria-describedby="erro-data"<% } %>>
+                    aria-describedby="<%= erros.data ? 'erro-data ' : '' %>ajuda-fuso"
+                    <% if (erros.data) { %>aria-invalid="true"<% } %>>
                   <% if (erros.data) { %><div class="invalid-feedback" id="erro-data"><%= erros.data %></div><% } %>
                 </div>
                 <div class="col-sm-5">
                   <label class="form-label" for="hora">Início</label>
                   <input class="form-control<%= erros.hora ? ' is-invalid' : '' %>" id="hora" name="hora" type="time"
                     required value="<%= valores.hora || '' %>"
-                    <% if (erros.hora) { %>aria-invalid="true" aria-describedby="erro-hora"<% } %>>
+                    aria-describedby="<%= erros.hora ? 'erro-hora ' : '' %>ajuda-fuso"
+                    <% if (erros.hora) { %>aria-invalid="true"<% } %>>
                   <% if (erros.hora) { %><div class="invalid-feedback" id="erro-hora"><%= erros.hora %></div><% } %>
                 </div>
               </div>
-              <p class="form-text mt-n2 mb-3">Horário de Brasília.</p>
+              <p class="form-text mt-n2 mb-3" id="ajuda-fuso">Horário de Brasília.</p>
 
               <div class="mb-3">
                 <label class="form-label" for="duracaoMin">Duração</label>

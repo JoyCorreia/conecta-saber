@@ -4,6 +4,7 @@ const { acessoNegado } = require('./erros');
 // A mensagem é apagada depois de lida, para aparecer uma única vez.
 function carregarUsuario(req, res, next) {
   res.locals.usuario = req.session.usuario ?? null;
+  res.locals.caminhoAtual = req.path;
   res.locals.sucesso = req.session.sucesso ?? null;
   res.locals.erro = req.session.erro ?? null;
   delete req.session.sucesso;

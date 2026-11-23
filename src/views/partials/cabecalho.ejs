@@ -1,3 +1,5 @@
+<%# Marca no menu o link da página atual, para leitores de tela e visualmente. %>
+<% const atual = (href) => (locals.caminhoAtual === href ? ' aria-current="page"' : ''); %>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -20,18 +22,18 @@
         <div class="collapse navbar-collapse" id="menu">
           <ul class="navbar-nav ms-auto align-items-md-center gap-md-2">
             <% if (!usuario) { %>
-              <li class="nav-item"><a class="nav-link" href="/login">Entrar</a></li>
-              <li class="nav-item"><a class="nav-link" href="/cadastro/voluntario">Quero ajudar</a></li>
-              <li class="nav-item"><a class="btn btn-marca" href="/cadastro/aluno">Quero reforço</a></li>
+              <li class="nav-item"><a class="nav-link" href="/login"<%- atual('/login') %>>Entrar</a></li>
+              <li class="nav-item"><a class="nav-link" href="/cadastro/voluntario"<%- atual('/cadastro/voluntario') %>>Quero ser voluntário</a></li>
+              <li class="nav-item"><a class="btn btn-marca" href="/cadastro/aluno"<%- atual('/cadastro/aluno') %>>Quero reforço</a></li>
             <% } else if (usuario.perfil === 'aluno') { %>
-              <li class="nav-item"><a class="nav-link" href="/horarios">Buscar horários</a></li>
-              <li class="nav-item"><a class="nav-link" href="/sessoes">Minhas sessões</a></li>
+              <li class="nav-item"><a class="nav-link" href="/horarios"<%- atual('/horarios') %>>Buscar horários</a></li>
+              <li class="nav-item"><a class="nav-link" href="/sessoes"<%- atual('/sessoes') %>>Minhas sessões</a></li>
             <% } else if (usuario.perfil === 'voluntario') { %>
-              <li class="nav-item"><a class="nav-link" href="/voluntario/horarios">Meus horários</a></li>
-              <li class="nav-item"><a class="nav-link" href="/sessoes">Minhas sessões</a></li>
+              <li class="nav-item"><a class="nav-link" href="/voluntario/horarios"<%- atual('/voluntario/horarios') %>>Meus horários</a></li>
+              <li class="nav-item"><a class="nav-link" href="/sessoes"<%- atual('/sessoes') %>>Minhas sessões</a></li>
             <% } else { %>
-              <li class="nav-item"><a class="nav-link" href="/admin/voluntarios">Voluntários</a></li>
-              <li class="nav-item"><a class="nav-link" href="/admin/campanha">Campanha</a></li>
+              <li class="nav-item"><a class="nav-link" href="/admin/voluntarios"<%- atual('/admin/voluntarios') %>>Voluntários</a></li>
+              <li class="nav-item"><a class="nav-link" href="/admin/campanha"<%- atual('/admin/campanha') %>>Campanha</a></li>
             <% } %>
             <% if (usuario) { %>
               <li class="nav-item">

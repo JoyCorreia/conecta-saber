@@ -36,10 +36,24 @@
   background: var(--cor-marca);
 }
 
+/* O Bootstrap troca o contorno de .btn por uma sombra, que some no .btn-marca; o contorno vale para todos. */
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+.btn:focus-visible {
   outline: 3px solid #1a1a1a;
   outline-offset: 2px;
+}
+
+/* Sobre o vermelho da capa, o contorno preto fica abaixo de 3:1; o branco passa de 5:1. */
+.capa a:focus-visible,
+.capa .btn:focus-visible {
+  outline-color: #fff;
+}
+
+/* Página atual no menu (aria-current). */
+.navbar-nav .nav-link[aria-current="page"] {
+  color: var(--bs-navbar-active-color);
+  font-weight: 700;
 }
 
 /* Mantém as quebras de linha de textos digitados pelo usuário. */
