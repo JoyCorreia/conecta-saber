@@ -60,7 +60,7 @@ Tarefas marcadas com **(Joyce)** são feitas por quem entrega o projeto.
 
 - [x] **T22** Implementar o service e o painel de indicadores comparados às metas. **RF-10**
   Verificação: teste cobre aluno com várias sessões contado uma vez, falta não contada e voluntário pendente não contado.
-- [ ] **T23** Implementar a administração de alcance e metas. **RF-11**
+- [x] **T23** Implementar a administração de alcance e metas. **RF-11**
   Verificação: teste confirma a atualização e a validação de números negativos.
 - [ ] **T24** Revisar responsividade, acessibilidade e textos em todas as telas. **RNF-01, RNF-02**
   Verificação: todas as telas percorridas em largura de celular e por teclado.

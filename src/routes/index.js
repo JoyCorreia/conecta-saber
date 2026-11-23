@@ -10,6 +10,7 @@ const { regrasHorario } = require('../validators/horario');
 const { exigirPerfil } = require('../middlewares/autenticacao');
 const { limiteLogin } = require('../middlewares/limiteLogin');
 const { regrasAluno, regrasVoluntario } = require('../validators/cadastro');
+const { regrasCampanha } = require('../validators/campanha');
 
 const router = Router();
 
@@ -38,5 +39,7 @@ router.post('/voluntario/horarios/:id/remover', exigirPerfil('voluntario'), volu
 router.get('/admin/voluntarios', exigirPerfil('admin'), adminController.voluntariosPendentes);
 router.post('/admin/voluntarios/:id/aprovar', exigirPerfil('admin'), adminController.avaliarVoluntario('aprovar'));
 router.post('/admin/voluntarios/:id/recusar', exigirPerfil('admin'), adminController.avaliarVoluntario('recusar'));
+router.get('/admin/campanha', exigirPerfil('admin'), adminController.campanha);
+router.post('/admin/campanha', exigirPerfil('admin'), regrasCampanha, adminController.atualizarCampanha);
 
 module.exports = router;

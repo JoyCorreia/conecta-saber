@@ -1,0 +1,34 @@
+<%- include('partials/cabecalho') %>
+
+<section class="container py-5">
+  <h1 class="h2 fw-bold">Alcance e metas</h1>
+  <p class="mb-1">
+    Atualize o alcance nas redes sociais e as metas da campanha. Os valores aparecem no painel da página inicial.
+  </p>
+  <p class="small text-secondary mb-4">Última atualização: <%= formatarDataHora(atualizadoEm) %> (horário de Brasília).</p>
+
+  <div class="row">
+    <div class="col-lg-6">
+      <div class="card">
+        <div class="card-body">
+          <form method="post" action="/admin/campanha" novalidate>
+            <% campos.forEach(({ nome, rotulo }, indice) => { %>
+              <% if (indice === 1) { %><h2 class="h6 fw-bold mt-4 mb-3">Metas</h2><% } %>
+              <div class="mb-3">
+                <label class="form-label" for="<%= nome %>"><%= rotulo %></label>
+                <input class="form-control<%= erros[nome] ? ' is-invalid' : '' %>" id="<%= nome %>" name="<%= nome %>"
+                  type="number" inputmode="numeric" min="0" max="1000000000" step="1" required
+                  value="<%= valores[nome] ?? '' %>"
+                  <% if (erros[nome]) { %>aria-invalid="true" aria-describedby="erro-<%= nome %>"<% } %>>
+                <% if (erros[nome]) { %><div class="invalid-feedback" id="erro-<%= nome %>"><%= erros[nome] %></div><% } %>
+              </div>
+            <% }) %>
+            <button class="btn btn-marca w-100 mt-2" type="submit">Salvar alterações</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/rodape') %>

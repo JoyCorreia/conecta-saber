@@ -85,6 +85,9 @@ Transformar a sensibilização da campanha em ação: quem chega à plataforma c
 - Metas iniciais: 15 voluntários, 40 alunos, 60 sessões e alcance de 1.000 pessoas.
 
 **RF-11: Alcance e metas.** O administrador atualiza manualmente o alcance nas redes sociais e edita as metas.
+- Só o administrador acessa a tela.
+- Alcance e metas são números inteiros de 0 a 1.000.000.000; valor negativo, decimal ou vazio é recusado com mensagem no campo, e nada é alterado.
+- Ao salvar, a data da atualização é registrada e o painel do RF-10 passa a mostrar os novos valores.
 
 ## Requisitos não funcionais
 
