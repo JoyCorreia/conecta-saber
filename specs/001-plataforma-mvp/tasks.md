@@ -75,7 +75,7 @@ Tarefas marcadas com **(Joyce)** são feitas por quem entrega o projeto.
 
 - [x] **T29** Criar os diagramas UML em `docs/modelagem/`: casos de uso, classes, sequência da reserva e atividades.
   Verificação: os diagramas conferem com o código final.
-- [ ] **T30** Criar em `docs/banco/` os modelos conceitual e lógico, o projeto físico e o dicionário de dados.
+- [x] **T30** Criar em `docs/banco/` os modelos conceitual e lógico, o projeto físico e o dicionário de dados.
   Verificação: todas as tabelas e colunas das migrations estão no dicionário.
 - [ ] **T31** Registrar as revisões da etapa 1, incluindo a mudança de cronograma e o comparativo entre proposta e sistema.
 - [ ] **T32** Escrever o manual de uso em `docs/manual/`, por perfil.
