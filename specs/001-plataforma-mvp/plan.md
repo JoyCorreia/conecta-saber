@@ -90,7 +90,7 @@ A tabela `session`, de login, é usada pelo `connect-pg-simple` e criada por mig
 ### Regras garantidas pelo banco
 
 - **Uma reserva por horário (RF-07):** índice único parcial em `sessoes(horario_id) WHERE status <> 'cancelada'`. Em reservas simultâneas, o banco aceita uma e a outra recebe a mensagem de horário indisponível.
-- **Sem sobreposição (RF-06):** restrição `EXCLUDE` com `btree_gist` em `voluntario_id` e no intervalo `inicio`–`fim`, limitada a horários ativos. Depende de a extensão estar disponível no Neon, o que será verificado na primeira migration publicada; a alternativa é validar dentro de uma transação.
+- **Sem sobreposição (RF-06):** restrição `EXCLUDE` com `btree_gist` em `voluntario_id` e no intervalo `inicio`–`fim`, limitada a horários ativos. O Neon aceitou a extensão na primeira migration publicada (29/11).
 - **Dados do responsável:** `CHECK` não cobre a idade de forma confiável, então essa regra fica no service do RF-02.
 
 ### Estado do horário
@@ -163,8 +163,9 @@ Os testes automatizados rodam em um banco separado, que sobe com o Docker Compos
 ## Implantação
 
 - **Banco:** projeto no Neon, com conexão SSL.
-- **Aplicação:** Web Service no Render, com deploy a partir da branch `main`. Comando de início: `npm run migrate && node src/server.js`.
-- **Variáveis:** `DATABASE_URL`, `SESSION_SECRET`, `ADMIN_EMAIL`, `ADMIN_SENHA`, `NODE_ENV`.
+- **Aplicação:** Web Service no Render, com deploy a partir da branch `main`. Comando de início: `npm run migrate && npm run seed && node src/server.js`. O seed roda a cada deploy porque é idempotente (`ON CONFLICT DO NOTHING`) e porque o plano gratuito não oferece terminal para rodá-lo uma única vez.
+- **Variáveis:** `DATABASE_URL`, `SESSION_SECRET`, `ADMIN_EMAIL`, `ADMIN_SENHA`, `NODE_ENV`, `NODE_VERSION` (22).
+- **Endereços:** repositório em https://github.com/JoyCorreia/conecta-saber e aplicação em https://conecta-saber.onrender.com.
 - **Limitação do plano gratuito:** o serviço hiberna sem uso, e o primeiro acesso pode demorar. Os testadores e o tutor devem ser avisados.
 
 Depende de criar o repositório remoto e as contas no Render e no Neon. O desenvolvimento local não depende disso.
