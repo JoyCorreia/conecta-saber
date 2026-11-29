@@ -29,7 +29,7 @@ Tarefas marcadas com **(Joyce)** são feitas por quem entrega o projeto.
 
 ## Sprint 2: cadastros e acesso (05 a 08/11)
 
-- [ ] **T10** (Joyce) Revisar o protótipo das 9 telas no Figma até 08/11.
+- [x] **T10** (Joyce) Revisar o protótipo das 9 telas no Figma até 08/11.
 - [x] **T11** Implementar sessão no PostgreSQL e os middlewares de autenticação e perfil. **RF-04**
   Verificação: teste recebe redirecionamento sem login e 403 com perfil errado.
 - [x] **T12** Implementar o cadastro de aluno, com a regra de menor de 18 anos e o registro do consentimento. **RF-02**
@@ -77,7 +77,7 @@ Tarefas marcadas com **(Joyce)** são feitas por quem entrega o projeto.
   Verificação: os diagramas conferem com o código final.
 - [x] **T30** Criar em `docs/banco/` os modelos conceitual e lógico, o projeto físico e o dicionário de dados.
   Verificação: todas as tabelas e colunas das migrations estão no dicionário.
-- [ ] **T31** Registrar as revisões da etapa 1, incluindo a mudança de cronograma e o comparativo entre proposta e sistema.
+- [x] **T31** Registrar as revisões da etapa 1, incluindo a mudança de cronograma e o comparativo entre proposta e sistema.
 - [ ] **T32** Escrever o manual de uso em `docs/manual/`, por perfil.
   Verificação: alguém consegue seguir o manual na aplicação publicada.
 - [ ] **T33** Criar o template do laudo em `docs/testes/`, com nome, data, o que funcionou, o que não funcionou e o que não foi testado.

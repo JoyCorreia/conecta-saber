@@ -55,6 +55,7 @@ docs/
   prototipo/         telas do Figma
   manual/            manual de uso
   testes/            template e laudo de qualidade
+  revisao-etapa1.md  revisão da proposta da etapa 1
 docker-compose.yml   PostgreSQL local
 .env.example
 ```
