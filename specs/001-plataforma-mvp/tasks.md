@@ -80,8 +80,8 @@ Tarefas marcadas com **(Joyce)** são feitas por quem entrega o projeto.
 - [x] **T31** Registrar as revisões da etapa 1, incluindo a mudança de cronograma e o comparativo entre proposta e sistema.
 - [ ] **T32** Escrever o manual de uso em `docs/manual/`, por perfil.
   Verificação: alguém consegue seguir o manual na aplicação publicada.
-- [ ] **T33** Criar o template do laudo em `docs/testes/`, com nome, data, o que funcionou, o que não funcionou e o que não foi testado.
-- [ ] **T34** Atualizar o `README.md` com instalação, execução, testes e links.
+- [x] **T33** Criar o template do laudo em `docs/testes/`, com nome, data, o que funcionou, o que não funcionou e o que não foi testado.
+- [x] **T34** Atualizar o `README.md` com instalação, execução, testes e links.
 - [ ] **T35** (Joyce) Gravar o vídeo narrado de pelo menos 5 minutos.
 
 ## Sprint 6: testes e correções (20 a 27/11)
