@@ -67,7 +67,7 @@ Tarefas marcadas com **(Joyce)** são feitas por quem entrega o projeto.
 - [x] **T25** (Joyce) Criar o repositório no GitHub e as contas no Render e no Neon.
 - [x] **T26** Conectar o repositório remoto e enviar o código.
   Verificação: o código aparece no GitHub sem `.env` nem material da disciplina.
-- [ ] **T27** Publicar banco e aplicação e confirmar se o Neon aceita `btree_gist`. **RNF-04**
+- [x] **T27** Publicar banco e aplicação e confirmar se o Neon aceita `btree_gist`. **RNF-04**
   Verificação: a URL pública abre em HTTPS, e o fluxo completo funciona, do cadastro ao painel.
 - [ ] **T28** (Joyce) Combinar os 5 colegas testadores até 15/11.
 
