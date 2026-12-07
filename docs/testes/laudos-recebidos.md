@@ -45,7 +45,7 @@ Comentários: "Consegui acessar e fazer o meu cadastro tranquilo. Quando entrei 
 | O que testou e funcionou | Cadastro como aluno. Achou a aplicação funcional, a ideia bacana e a inscrição fácil. |
 | O que testou e não funcionou | Nenhuma falha relatada. |
 | Dúvidas e riscos levantados | Se o voluntário dá aula online; se o voluntário precisa ter formação; como filtrar predadores numa plataforma que liga adultos a crianças. |
-| Não testado | Área do voluntário |
+| Não testado | Não informado. Cadastrou-se apenas como aluno. |
 
 ## 5. Maxwilliam Gomes
 
@@ -54,6 +54,7 @@ Comentários: "Consegui acessar e fazer o meu cadastro tranquilo. Quando entrei 
 | Data do teste | 05/12/2026 |
 | O que testou e funcionou | Cadastro como voluntário e as telas internas. |
 | O que testou e não funcionou | Não há botão "Esqueci minha senha". O cadastro de voluntário não pede documentos. |
+| Não testado | Não informado. Cadastrou-se apenas como voluntário. |
 | Observações sobre a página inicial | Não menciona proteção de menores nem privacidade; os critérios para aprovar voluntários não são públicos; as matérias aparecem só como exemplo; não há depoimentos; os contadores zerados podem passar a impressão de projeto parado; o rodapé não tem contato, perguntas frequentes, termos de uso nem política de privacidade. |
 
 Relato original repassado pela Joyce: "Maxwilliam percebeu que n tem botão de esqueci minha senha se cadastrou como voluntário para o teste e por dentro achou as aplicaçoes funcionais bem completas, todos os btões funcionando e só no cadastro do voluntário q por questões de segurança n pediu docmentos ou algo assim mas achou as funcionalidades bem completas"

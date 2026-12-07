@@ -87,15 +87,16 @@ Tarefas marcadas com **(Joyce)** são feitas por quem entrega o projeto.
 ## Sprint 6: testes e correções (20 a 27/11)
 
 - [ ] **T36** (Joyce) Enviar a URL, o template e o aviso de usar dados fictícios aos colegas.
-- [ ] **T37** (Joyce) Reunir os 5 laudos preenchidos e as evidências até 23/11.
-- [ ] **T38** Classificar as falhas relatadas e decidir o que será corrigido.
+- [x] **T37** (Joyce) Reunir os 5 laudos preenchidos e as evidências até 23/11.
+- [x] **T38** Classificar as falhas relatadas e decidir o que será corrigido.
 - [ ] **T39** Corrigir as falhas selecionadas, cada uma com teste e publicação.
   Verificação: `npm test` passa e cada correção é conferida na URL pública.
   - [ ] **T39a** L1: página de cadastro recebido, com os próximos passos do voluntário pendente (RF-03).
   - [ ] **T39b** L4: busca com as disciplinas de interesse do aluno em primeiro lugar (RF-07).
-  - [ ] **T39c** L6 e L11: destaque "100% online e gratuito" e lista de disciplinas na página da campanha (RF-01).
-  - [ ] **T39d** L7, L8 e L12: seção "Segurança e privacidade" na página da campanha, com link no rodapé (RF-01).
-- [ ] **T40** Consolidar o laudo de qualidade em PDF, com erros, correções e evidências reais.
+  - [x] **T39c** L6 e L11: destaque "100% online e gratuito" e lista de disciplinas na página da campanha (RF-01).
+  - [x] **T39d** L7, L8 e L12: seção "Segurança e privacidade" na página da campanha, com link no rodapé (RF-01).
+- [x] **T40** Consolidar o laudo de qualidade em PDF, com erros, correções e evidências reais.
+  Feito em `docs/testes/laudo-qualidade.md` e `.pdf`, com prints em `docs/testes/evidencias/`.
 - [ ] **T41** (Joyce) Gravar o vídeo das correções, com até 5 minutos.
 
 ## Entrega (28 a 30/11)
