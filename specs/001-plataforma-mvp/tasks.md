@@ -69,7 +69,7 @@ Tarefas marcadas com **(Joyce)** são feitas por quem entrega o projeto.
   Verificação: o código aparece no GitHub sem `.env` nem material da disciplina.
 - [x] **T27** Publicar banco e aplicação e confirmar se o Neon aceita `btree_gist`. **RNF-04**
   Verificação: a URL pública abre em HTTPS, e o fluxo completo funciona, do cadastro ao painel.
-- [ ] **T28** (Joyce) Combinar os 5 colegas testadores até 15/11.
+- [x] **T28** (Joyce) Combinar os 5 colegas testadores até 15/11.
 
 ## Sprint 5: documentação (16 a 19/11)
 
@@ -78,21 +78,23 @@ Tarefas marcadas com **(Joyce)** são feitas por quem entrega o projeto.
 - [x] **T30** Criar em `docs/banco/` os modelos conceitual e lógico, o projeto físico e o dicionário de dados.
   Verificação: todas as tabelas e colunas das migrations estão no dicionário.
 - [x] **T31** Registrar as revisões da etapa 1, incluindo a mudança de cronograma e o comparativo entre proposta e sistema.
-- [ ] **T32** Escrever o manual de uso em `docs/manual/`, por perfil.
+- [x] **T32** Escrever o manual de uso em `docs/manual/`, por perfil.
   Verificação: alguém consegue seguir o manual na aplicação publicada.
+  Verificado pela Joyce na aplicação publicada em 07/12.
 - [x] **T33** Criar o template do laudo em `docs/testes/`, com nome, data, o que funcionou, o que não funcionou e o que não foi testado.
 - [x] **T34** Atualizar o `README.md` com instalação, execução, testes e links.
 - [ ] **T35** (Joyce) Gravar o vídeo narrado de pelo menos 5 minutos.
 
 ## Sprint 6: testes e correções (20 a 27/11)
 
-- [ ] **T36** (Joyce) Enviar a URL, o template e o aviso de usar dados fictícios aos colegas.
+- [x] **T36** (Joyce) Enviar a URL, o template e o aviso de usar dados fictícios aos colegas.
+  Os relatos chegaram no formato do formulário da etapa 2 e estão em `docs/testes/laudos-recebidos.md`.
 - [x] **T37** (Joyce) Reunir os 5 laudos preenchidos e as evidências até 23/11.
 - [x] **T38** Classificar as falhas relatadas e decidir o que será corrigido.
-- [ ] **T39** Corrigir as falhas selecionadas, cada uma com teste e publicação.
+- [x] **T39** Corrigir as falhas selecionadas, cada uma com teste e publicação.
   Verificação: `npm test` passa e cada correção é conferida na URL pública.
-  - [ ] **T39a** L1: página de cadastro recebido, com os próximos passos do voluntário pendente (RF-03).
-  - [ ] **T39b** L4: busca com as disciplinas de interesse do aluno em primeiro lugar (RF-07).
+  - [x] **T39a** L1: página de cadastro recebido, com os próximos passos do voluntário pendente (RF-03).
+  - [x] **T39b** L4: busca com as disciplinas de interesse do aluno em primeiro lugar (RF-07).
   - [x] **T39c** L6 e L11: destaque "100% online e gratuito" e lista de disciplinas na página da campanha (RF-01).
   - [x] **T39d** L7, L8 e L12: seção "Segurança e privacidade" na página da campanha, com link no rodapé (RF-01).
 - [x] **T40** Consolidar o laudo de qualidade em PDF, com erros, correções e evidências reais.
@@ -101,6 +103,8 @@ Tarefas marcadas com **(Joyce)** são feitas por quem entrega o projeto.
 
 ## Entrega (28 a 30/11)
 
-- [ ] **T42** Conferir requisitos, spec, plano e documentação contra o sistema final.
+- [x] **T42** Conferir requisitos, spec, plano e documentação contra o sistema final.
+  Feito em 07/12: todos os RF têm teste (115/115), todas as rotas estão no plano, os diagramas e o banco seguem válidos, e README, revisão da etapa 1, spec e manual foram atualizados.
 - [ ] **T43** Preencher os dados técnicos e links do formulário da etapa 2.
+  Falta só o link dos dois vídeos (T35 e T41); testes e laudo já estão no formulário.
 - [ ] **T44** (Joyce) Preencher nome e RGM, revisar e entregar até 30/11.

@@ -72,14 +72,14 @@ As datas realizadas vêm do histórico de commits.
 | 2: cadastros, login e aprovação de voluntários | 05 a 08/11 | Concluída em 08/11 |
 | 3: horários, agendamento, cancelamento e registro | 09 a 12/11 | Concluída em 08/11, antes do previsto |
 | 4: painel, administração da campanha e publicação | 13 a 15/11 | Código concluído em 23/11; publicação em 29/11 |
-| 5: UML, banco, manual, template do laudo e vídeo | 16 a 19/11 | UML em 23/11 e banco em 29/11; manual, template do laudo e vídeo ainda em andamento |
-| 6: testes com colegas, correções, laudo e vídeo das correções | 20 a 27/11 | Ainda não iniciada em 29/11 |
+| 5: UML, banco, manual, template do laudo e vídeo | 16 a 19/11 | UML em 23/11; banco, manual e template do laudo em 29/11; vídeo narrado em gravação em 07/12 |
+| 6: testes com colegas, correções, laudo e vídeo das correções | 20 a 27/11 | Testes em 04 e 05/12; correções, publicação e laudo em 07/12; vídeo das correções em gravação |
 
-A publicação, que era o marco fixo de 15/11, aconteceu em 29/11. Com isso, o risco previsto no plano se concretizou: o atraso reduziu o tempo dos testes com os colegas e das correções, que ficam comprimidos até a entrega de 30/11.
+A publicação, que era o marco fixo de 15/11, aconteceu em 29/11. Com isso, o risco previsto no plano se concretizou: o atraso empurrou os testes com os colegas e as correções para depois do previsto. Os testes aconteceram em 04 e 05/12, e as correções e o laudo, em 07/12.
 
 ## Críticas de colegas
 
-A situação 1 sugere pedir a crítica de colegas sobre a solução antes de implementá-la. Isso não foi feito nesta revisão. A avaliação dos colegas acontece nos testes da situação 3, registrados no laudo em `docs/testes/`.
+A situação 1 sugere pedir a crítica de colegas sobre a solução antes de implementá-la. Isso não foi feito nesta revisão. A avaliação dos colegas aconteceu nos testes da situação 3, em 04 e 05/12/2026, registrados em `docs/testes/laudos-recebidos.md` e no laudo de qualidade.
 
 ## Documentos revisados
 

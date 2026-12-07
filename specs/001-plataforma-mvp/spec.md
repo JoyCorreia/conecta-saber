@@ -1,6 +1,6 @@
 # Spec 001: Plataforma Conecta Saber
 
-**Status:** aprovada em 2026-11-01
+**Status:** aprovada em 2026-11-01; revisada em 2026-12-07 com as correções dos testes com colegas (L1, L4, L6, L7, L8, L11 e L12, em RF-01, RF-03 e RF-07)
 **Origem:** proposta da etapa 1 (PIT I)
 
 ## Problema

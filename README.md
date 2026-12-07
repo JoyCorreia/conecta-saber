@@ -16,6 +16,8 @@ Projeto Integrador Transdisciplinar de Engenharia de Software II.
 | Banco de dados: modelos e dicionário | [docs/banco/](docs/banco/README.md) |
 | Revisão da proposta da etapa 1 | [docs/revisao-etapa1.md](docs/revisao-etapa1.md) |
 | Template do laudo de teste | [docs/testes/template-laudo.md](docs/testes/template-laudo.md) |
+| Testes com colegas e decisões | [docs/testes/laudos-recebidos.md](docs/testes/laudos-recebidos.md) |
+| Laudo de qualidade, com evidências | [docs/testes/laudo-qualidade.pdf](docs/testes/laudo-qualidade.pdf) ([versão em Markdown](docs/testes/laudo-qualidade.md)) |
 
 No plano gratuito do Render, o serviço "dorme" depois de 15 minutos sem uso, e o primeiro acesso pode levar até 1 minuto.
 
@@ -73,7 +75,7 @@ npm test                        # aplica as migrations no banco de testes e roda
 
 O `.env.test` está no repositório porque só aponta para esse banco local. Os testes usam o runner nativo do Node (`node --test`) e o Supertest, e cada requisito, de RF-01 a RF-11, tem pelo menos um teste com o código do requisito no nome.
 
-Os testes de aceitação são feitos por 5 colegas na aplicação publicada, com o [template do laudo](docs/testes/template-laudo.md).
+Os testes de aceitação foram feitos por 5 colegas na aplicação publicada, em 04 e 05/12/2026. Os relatos e as decisões estão em [laudos-recebidos.md](docs/testes/laudos-recebidos.md), e as correções, com evidências, no [laudo de qualidade](docs/testes/laudo-qualidade.pdf).
 
 ## Publicação
 
