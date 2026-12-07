@@ -109,4 +109,5 @@ Tarefas marcadas com **(Joyce)** são feitas por quem entrega o projeto.
   Feito em 07/12: todos os RF têm teste (115/115), todas as rotas estão no plano, os diagramas e o banco seguem válidos, e README, revisão da etapa 1, spec e manual foram atualizados.
 - [x] **T43** Preencher os dados técnicos e links do formulário da etapa 2.
   Repositório, solução, vídeo, testes e laudo preenchidos em 07/12.
-- [ ] **T44** (Joyce) Preencher nome e RGM, revisar e entregar até 30/11.
+- [x] **T44** (Joyce) Preencher nome e RGM, revisar e entregar até 30/11.
+  Entregue pela Joyce em 07/12
