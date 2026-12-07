@@ -91,6 +91,8 @@ Tarefas marcadas com **(Joyce)** são feitas por quem entrega o projeto.
 - [ ] **T38** Classificar as falhas relatadas e decidir o que será corrigido.
 - [ ] **T39** Corrigir as falhas selecionadas, cada uma com teste e publicação.
   Verificação: `npm test` passa e cada correção é conferida na URL pública.
+  - [ ] **T39a** L1: página de cadastro recebido, com os próximos passos do voluntário pendente (RF-03).
+  - [ ] **T39b** L4: busca com as disciplinas de interesse do aluno em primeiro lugar (RF-07).
 - [ ] **T40** Consolidar o laudo de qualidade em PDF, com erros, correções e evidências reais.
 - [ ] **T41** (Joyce) Gravar o vídeo das correções, com até 5 minutos.
 

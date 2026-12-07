@@ -20,6 +20,7 @@ router.get('/cadastro/aluno', cadastroController.formulario('aluno'));
 router.post('/cadastro/aluno', regrasAluno, cadastroController.cadastrar('aluno'));
 router.get('/cadastro/voluntario', cadastroController.formulario('voluntario'));
 router.post('/cadastro/voluntario', regrasVoluntario, cadastroController.cadastrar('voluntario'));
+router.get('/cadastro/voluntario/recebido', cadastroController.voluntarioRecebido);
 
 router.get('/login', autenticacaoController.formulario);
 router.post('/login', limiteLogin, autenticacaoController.entrar);

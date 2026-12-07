@@ -8,7 +8,7 @@ const { interpretarFormulario } = require('../utils/datas');
 const VIOLACAO_DE_EXCLUSAO = '23P01';
 
 const MENSAGENS_STATUS = {
-  pendente: 'Seu cadastro ainda está em análise. Você poderá publicar horários assim que for aprovado.',
+  pendente: 'Seu cadastro ainda está em análise pela equipe. Assim que for aprovado, o formulário para publicar horários aparece nesta página.',
   recusado: 'Seu cadastro não foi aprovado, por isso não é possível publicar horários.',
 };
 

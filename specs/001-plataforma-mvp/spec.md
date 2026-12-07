@@ -40,6 +40,7 @@ Transformar a sensibilização da campanha em ação: quem chega à plataforma c
 
 **RF-03: Cadastro de voluntário.** Coleta nome, e-mail, senha, disciplinas que ensina e uma breve apresentação.
 - O voluntário começa com status "pendente" e só publica horários depois de aprovado.
+- Ao concluir o cadastro, o voluntário vê uma página que informa que o cadastro aguarda a aprovação do administrador e explica os próximos passos. Enquanto estiver pendente, "Meus horários" repete esse aviso. (Correção L1, testes com colegas.)
 - E-mail já cadastrado, por qualquer perfil, é recusado.
 - A senha segue as mesmas regras do RF-02, e a apresentação tem de 30 a 1.000 caracteres.
 
@@ -67,6 +68,7 @@ Transformar a sensibilização da campanha em ação: quem chega à plataforma c
 - O link da sala só aparece para o aluno e o voluntário da sessão, em "Minhas sessões", enquanto ela está agendada e não terminou.
 - Em "Minhas sessões", cada usuário vê apenas as próprias sessões, separadas em próximas e histórico; sessão agendada cujo horário já terminou aparece como "aguardando registro".
 - A busca mostra disciplina, data, horário e nome do voluntário; sem disciplina escolhida, lista os horários livres de todas.
+- Sem disciplina escolhida, os horários das disciplinas de interesse do aluno aparecem primeiro, em uma seção própria, e os demais vêm depois. Se não houver horário livre nas disciplinas de interesse, a tela avisa. (Correção L4, testes com colegas.)
 
 **RF-08: Cancelamento.** Aluno ou voluntário cancela uma sessão futura.
 - Se o aluno cancelar, o horário volta a ficar livre.

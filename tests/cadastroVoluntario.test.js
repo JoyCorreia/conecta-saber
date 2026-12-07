@@ -30,8 +30,20 @@ test('RF-03: o formulário de cadastro de voluntário abre sem login', async () 
   assert.match(resposta.text, /Matemática/);
 });
 
+test('RF-03 (L1): depois do cadastro, a página avisa que falta a aprovação e explica os próximos passos', async () => {
+  const agente = request.agent(app);
+  await agente.post('/cadastro/voluntario').type('form').send(dadosVoluntario())
+    .expect(302).expect('Location', '/cadastro/voluntario/recebido');
+
+  const resposta = await agente.get('/cadastro/voluntario/recebido').expect(200);
+
+  assert.match(resposta.text, /aguardando a aprovação do administrador/);
+  assert.match(resposta.text, /Próximos passos/);
+  assert.match(resposta.text, /href="\/login"/);
+});
+
 test('RF-03: o voluntário começa pendente, com a senha guardada como hash', async () => {
-  await cadastrar(dadosVoluntario()).expect(302).expect('Location', '/login');
+  await cadastrar(dadosVoluntario()).expect(302).expect('Location', '/cadastro/voluntario/recebido');
 
   const usuario = await Usuario.findOne({ where: { email: 'diego@teste.local' } });
   assert.equal(usuario.perfil, 'voluntario');

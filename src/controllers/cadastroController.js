@@ -11,13 +11,15 @@ const FORMULARIOS = {
     titulo: 'Cadastro de aluno',
     cadastrar: cadastroService.cadastrarAluno,
     sucesso: 'Cadastro concluído! Agora entre com seu e-mail e senha.',
+    destino: '/login',
   },
   voluntario: {
     view: 'cadastro-voluntario',
     titulo: 'Cadastro de voluntário',
     cadastrar: cadastroService.cadastrarVoluntario,
-    sucesso: 'Cadastro recebido! A equipe vai analisar seu perfil antes de você publicar horários. '
-      + 'Enquanto isso, você já pode entrar com seu e-mail e senha.',
+    // RF-03 (correção L1): uma página própria explica que o cadastro aguarda aprovação,
+    // em vez de um aviso que some no topo da tela de login.
+    destino: '/cadastro/voluntario/recebido',
   },
 };
 
@@ -63,9 +65,13 @@ function cadastrar(tipo) {
       throw erro;
     }
 
-    req.session.sucesso = FORMULARIOS[tipo].sucesso;
-    return res.redirect('/login');
+    if (FORMULARIOS[tipo].sucesso) req.session.sucesso = FORMULARIOS[tipo].sucesso;
+    return res.redirect(FORMULARIOS[tipo].destino);
   };
 }
 
-module.exports = { formulario, cadastrar };
+function voluntarioRecebido(req, res) {
+  res.render('cadastro-recebido', { titulo: 'Cadastro recebido' });
+}
+
+module.exports = { formulario, cadastrar, voluntarioRecebido };

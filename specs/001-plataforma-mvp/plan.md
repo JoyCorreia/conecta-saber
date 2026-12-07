@@ -120,6 +120,7 @@ Calculados por consulta a cada acesso, sem tabela de totais:
 | `GET /` | Público | RF-01, RF-10 |
 | `GET, POST /cadastro/aluno` | Público | RF-02 |
 | `GET, POST /cadastro/voluntario` | Público | RF-03 |
+| `GET /cadastro/voluntario/recebido` | Público | RF-03 |
 | `GET, POST /login`; `POST /logout` | Público; autenticado | RF-04 |
 | `GET /admin/voluntarios` | Admin | RF-05 |
 | `POST /admin/voluntarios/:id/aprovar` e `/recusar` | Admin | RF-05 |

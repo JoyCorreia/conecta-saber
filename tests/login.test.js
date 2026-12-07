@@ -69,14 +69,15 @@ test('RF-04: senha errada e e-mail inexistente recebem a mesma mensagem genéric
 test('RF-04: o login troca o identificador da sessão criada antes dele', async () => {
   const agente = request.agent(app);
 
-  // O cadastro concluído cria uma sessão anônima, que guarda a mensagem de sucesso.
-  const cadastro = await agente.post('/cadastro/voluntario').type('form').send({
+  // O cadastro de aluno concluído cria uma sessão anônima, que guarda a mensagem de sucesso.
+  const cadastro = await agente.post('/cadastro/aluno').type('form').send({
     nome: 'Gabi Nunes',
     email: 'gabi@teste.local',
     senha: 'senha-segura',
     confirmacaoSenha: 'senha-segura',
+    dataNascimento: '2000-01-01',
+    serie: '3ª série do Ensino Médio',
     disciplinas: ['1'],
-    apresentacao: 'Estudante de Letras, quero ajudar com leitura e redação.',
   }).expect(302);
   const sidAntes = cadastro.headers['set-cookie'][0].split(';')[0];
 
@@ -122,17 +123,20 @@ test('RF-04: logins com sucesso não contam para o limite', async () => {
   }
 });
 
-test('RF-04: os cadastros levam a uma tela de login com a mensagem de sucesso', async () => {
+// O cadastro de voluntário leva à página de cadastro recebido (RF-03, correção L1),
+// testada em cadastroVoluntario.test.js.
+test('RF-04: o cadastro de aluno leva à tela de login com a mensagem de sucesso', async () => {
   const agente = request.agent(app);
-  await agente.post('/cadastro/voluntario').type('form').send({
+  await agente.post('/cadastro/aluno').type('form').send({
     nome: 'Fábio Reis',
     email: 'fabio@teste.local',
     senha: 'senha-segura',
     confirmacaoSenha: 'senha-segura',
+    dataNascimento: '2000-01-01',
+    serie: '3ª série do Ensino Médio',
     disciplinas: ['1'],
-    apresentacao: 'Professor aposentado de Português, com tempo livre para ajudar.',
   }).expect(302).expect('Location', '/login');
 
   const login = await agente.get('/login').expect(200);
-  assert.match(login.text, /Cadastro recebido!/);
+  assert.match(login.text, /Cadastro concluído!/);
 });

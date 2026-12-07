@@ -58,9 +58,10 @@ Para sair, clique em **Sair**, no menu.
 ### Reservar um horário
 
 1. No menu, clique em **Buscar horários**.
-2. Para ver só uma matéria, escolha a disciplina e clique em **Buscar**.
-3. Cada horário livre mostra a disciplina, o dia, o horário e o nome do voluntário.
-4. Clique em **Reservar** no horário que quiser.
+2. Sem escolher disciplina, os horários das disciplinas que você marcou no cadastro aparecem primeiro, em **Nas suas disciplinas de interesse**. Os demais ficam em **Outras disciplinas**.
+3. Para ver só uma matéria, escolha a disciplina e clique em **Buscar**.
+4. Cada horário livre mostra a disciplina, o dia, o horário e o nome do voluntário.
+5. Clique em **Reservar** no horário que quiser.
 
 Se outro aluno reservou o mesmo horário um instante antes, aparece a mensagem "Este horário não está mais disponível" e você pode escolher outro.
 
@@ -90,6 +91,8 @@ Em **Minhas sessões**, a parte **Histórico** mostra as sessões passadas com a
 3. Escreva uma **apresentação** de 30 a 1.000 caracteres: formação, experiência e como pode ajudar. O administrador lê esse texto para aprovar o cadastro.
 4. Marque as disciplinas que você pode ensinar.
 5. Clique em **Enviar cadastro**.
+
+Aparece a página **Cadastro recebido**, que avisa que o cadastro aguarda a aprovação do administrador e mostra os próximos passos. O sistema não envia e-mail quando o cadastro é aprovado: entre na conta e confira em **Meus horários**.
 
 O cadastro fica **em análise**. Você já pode entrar na conta, mas só publica horários depois que o administrador aprovar. Se o cadastro for recusado, a tela **Meus horários** informa isso.
 

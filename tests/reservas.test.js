@@ -3,7 +3,7 @@ const { after, beforeEach, test } = require('node:test');
 const { DateTime } = require('luxon');
 const request = require('supertest');
 const app = require('../src/app');
-const { Horario, Sessao } = require('../src/models');
+const { Aluno, Horario, Sessao } = require('../src/models');
 const { FUSO, interpretarFormulario } = require('../src/utils/datas');
 const { limparBanco, encerrar } = require('./helpers/banco');
 const {
@@ -71,6 +71,49 @@ test('RF-07: sem filtro, a busca mostra os horários livres de todas as discipli
   const resposta = await aluno.get('/horarios').expect(200);
 
   assert.match(resposta.text, /2 horários livres/);
+});
+
+async function alunoComInteresse(disciplinas) {
+  const usuario = await criarAluno();
+  await (await Aluno.findByPk(usuario.id)).setDisciplinas(disciplinas);
+  return entrarComo(usuario);
+}
+
+test('RF-07 (L4): sem filtro, as disciplinas de interesse do aluno aparecem primeiro', async () => {
+  await criarHorario({ hora: '08:00' }); // Matemática, mais cedo
+  await criarHorario({ hora: '09:00', disciplinaId: PORTUGUES });
+  const aluno = await alunoComInteresse([PORTUGUES]);
+
+  const { text } = await aluno.get('/horarios').expect(200);
+
+  const secaoInteresse = text.indexOf('Nas suas disciplinas de interesse');
+  const portugues = text.indexOf('das 09:00 às 10:00');
+  const secaoOutras = text.indexOf('Outras disciplinas');
+  const matematica = text.indexOf('das 08:00 às 09:00');
+  assert.ok(secaoInteresse > -1 && secaoInteresse < portugues, 'Português fica na seção de interesse');
+  assert.ok(portugues < secaoOutras && secaoOutras < matematica, 'Matemática fica em "Outras disciplinas"');
+  assert.match(text, /2 horários livres/);
+});
+
+test('RF-07 (L4): sem horário nas disciplinas de interesse, a tela avisa e mostra as outras', async () => {
+  await criarHorario({ hora: '08:00' }); // Matemática
+  const aluno = await alunoComInteresse([PORTUGUES]);
+
+  const { text } = await aluno.get('/horarios').expect(200);
+
+  assert.match(text, /Ainda não há horário livre nas suas disciplinas de interesse/);
+  assert.match(text, /Outras disciplinas/);
+  assert.match(text, /das 08:00 às 09:00/);
+});
+
+test('RF-07 (L4): com uma disciplina escolhida, a busca não separa em seções', async () => {
+  await criarHorario({ hora: '08:00' });
+  const aluno = await alunoComInteresse([PORTUGUES]);
+
+  const { text } = await aluno.get(`/horarios?disciplina=${MATEMATICA}`).expect(200);
+
+  assert.doesNotMatch(text, /Nas suas disciplinas de interesse/);
+  assert.match(text, /das 08:00 às 09:00/);
 });
 
 test('RF-07: o link da sala não aparece na busca', async () => {
