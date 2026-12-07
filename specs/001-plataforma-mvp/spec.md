@@ -28,6 +28,9 @@ Transformar a sensibilização da campanha em ação: quem chega à plataforma c
 - A página abre sem login.
 - Há chamadas para os cadastros de aluno e de voluntário.
 - Os indicadores exibidos são os mesmos do RF-10.
+- Destaca, logo no início, que as sessões são 100% online e gratuitas. (Correção L6, testes com colegas.)
+- Lista as disciplinas oferecidas, lidas do banco, e informa que cada voluntário escolhe as que ensina. (Correção L11.)
+- Tem a seção "Segurança e privacidade", que explica como os alunos são protegidos: o que a equipe avalia antes de aprovar um voluntário, o consentimento do responsável, as sessões só online com link restrito aos participantes, a coleta mínima de dados e por que documentos não são pedidos. O rodapé de todas as páginas tem um link para essa seção. (Correções L7, L8 e L12.)
 
 ### Cadastro e acesso
 

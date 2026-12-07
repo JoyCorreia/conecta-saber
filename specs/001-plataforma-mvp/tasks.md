@@ -93,6 +93,8 @@ Tarefas marcadas com **(Joyce)** são feitas por quem entrega o projeto.
   Verificação: `npm test` passa e cada correção é conferida na URL pública.
   - [ ] **T39a** L1: página de cadastro recebido, com os próximos passos do voluntário pendente (RF-03).
   - [ ] **T39b** L4: busca com as disciplinas de interesse do aluno em primeiro lugar (RF-07).
+  - [ ] **T39c** L6 e L11: destaque "100% online e gratuito" e lista de disciplinas na página da campanha (RF-01).
+  - [ ] **T39d** L7, L8 e L12: seção "Segurança e privacidade" na página da campanha, com link no rodapé (RF-01).
 - [ ] **T40** Consolidar o laudo de qualidade em PDF, com erros, correções e evidências reais.
 - [ ] **T41** (Joyce) Gravar o vídeo das correções, com até 5 minutos.
 

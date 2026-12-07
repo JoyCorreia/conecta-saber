@@ -28,6 +28,17 @@
   font-size: 0.875rem;
 }
 
+/* RF-01 (correção L6): "100% online e gratuito" em destaque na capa. */
+.destaque-online {
+  display: inline-block;
+  padding: 0.375rem 1rem;
+  border-radius: 0.375rem;
+  background: #fff;
+  color: var(--cor-marca-escura);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
 .fundo-suave {
   background: #f8f5f2;
 }

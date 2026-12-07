@@ -27,8 +27,10 @@ Quem ainda não entrou na conta.
 
 Abra o endereço. A página inicial mostra:
 
-- a apresentação da campanha e do ODS 4 (Educação de Qualidade);
+- a apresentação da campanha e do ODS 4 (Educação de Qualidade), com o destaque de que o reforço é 100% online e gratuito;
 - os três passos para participar;
+- **Disciplinas oferecidas:** a lista das disciplinas em que os voluntários podem dar reforço;
+- **Segurança e privacidade:** como os alunos são protegidos (aprovação dos voluntários, consentimento do responsável, sessões só online com link restrito e coleta mínima de dados). O link **Segurança e privacidade**, no rodapé de todas as páginas, leva a essa seção;
 - **Nosso impacto até agora:** voluntários aprovados, alunos atendidos, sessões realizadas e alcance nas redes sociais, cada um com a sua meta.
 
 Os botões **Quero reforço** e **Quero ser voluntário** levam aos cadastros.

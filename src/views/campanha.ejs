@@ -4,9 +4,10 @@
   <div class="container py-md-4">
     <p class="selo mb-3">ODS 4 · Educação de Qualidade</p>
     <h1 class="display-5 fw-bold">Uma hora do seu tempo pode mudar o futuro de um aluno.</h1>
+    <p class="destaque-online mb-3">Reforço escolar 100% online e gratuito</p>
     <p class="lead col-lg-8">
-      O Conecta Saber aproxima voluntários de alunos que precisam de reforço escolar gratuito,
-      com sessões online em disciplinas como Matemática e Português.
+      O Conecta Saber aproxima voluntários de alunos que precisam de reforço escolar.
+      As sessões acontecem por videochamada, sem nenhum custo para o aluno.
     </p>
     <div class="d-flex flex-wrap gap-2 mt-4">
       <a class="btn btn-light btn-lg" href="/cadastro/aluno">Quero reforço</a>
@@ -39,6 +40,56 @@
       <div class="col-md-4">
         <h3 class="h5 fw-bold">3. Participe da sessão</h3>
         <p class="mb-0">O encontro acontece online, pelo link da sala, sem nenhum custo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container py-5" aria-labelledby="titulo-disciplinas">
+  <h2 id="titulo-disciplinas" class="h3 fw-bold">Disciplinas oferecidas</h2>
+  <p class="col-lg-8">Cada voluntário escolhe, no cadastro, as disciplinas que pode ensinar. Os horários disponíveis dependem dos voluntários aprovados.</p>
+  <ul class="lista-disciplinas list-unstyled d-flex flex-wrap gap-2 mb-0">
+    <% disciplinas.forEach((disciplina) => { %>
+      <li class="badge rounded-pill text-bg-light border fs-6 fw-normal"><%= disciplina.nome %></li>
+    <% }) %>
+  </ul>
+</section>
+
+<section id="seguranca" class="fundo-suave py-5" aria-labelledby="titulo-seguranca">
+  <div class="container">
+    <h2 id="titulo-seguranca" class="h3 fw-bold">Segurança e privacidade</h2>
+    <p class="col-lg-8">Atendemos crianças e adolescentes. Por isso, a plataforma foi feita com estes cuidados:</p>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <h3 class="h5 fw-bold">Voluntários passam por aprovação</h3>
+        <p class="mb-0">
+          Nenhum voluntário publica horários antes de ser aprovado pela equipe. No cadastro, ele escreve
+          uma apresentação com sua formação, sua experiência e como pode ajudar, e escolhe as disciplinas
+          que ensina. A equipe lê cada apresentação e aprova ou recusa o cadastro.
+        </p>
+      </div>
+      <div class="col-md-6">
+        <h3 class="h5 fw-bold">O responsável autoriza o cadastro do menor</h3>
+        <p class="mb-0">
+          Para alunos com menos de 18 anos, o cadastro exige o nome e o e-mail do responsável e a
+          declaração de consentimento dele, como pede a LGPD (art. 14). Recomendamos que o responsável
+          acompanhe as sessões.
+        </p>
+      </div>
+      <div class="col-md-6">
+        <h3 class="h5 fw-bold">Sessões só online, com link restrito</h3>
+        <p class="mb-0">
+          Não há encontros presenciais. O link da sala aparece apenas para o aluno e o voluntário da
+          sessão, e só enquanto ela está agendada.
+        </p>
+      </div>
+      <div class="col-md-6">
+        <h3 class="h5 fw-bold">Coletamos o mínimo de dados</h3>
+        <p class="mb-0">
+          Pedimos só o necessário para o reforço acontecer. Nenhum dado pessoal aparece publicamente: esta
+          página mostra apenas números gerais. As senhas são guardadas de forma criptografada. Não pedimos
+          documentos dos voluntários para não guardar dados sensíveis; a aprovação se baseia na apresentação.
+        </p>
       </div>
     </div>
   </div>
