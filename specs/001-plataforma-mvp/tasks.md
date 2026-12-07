@@ -83,7 +83,8 @@ Tarefas marcadas com **(Joyce)** são feitas por quem entrega o projeto.
   Verificado pela Joyce na aplicação publicada em 07/12.
 - [x] **T33** Criar o template do laudo em `docs/testes/`, com nome, data, o que funcionou, o que não funcionou e o que não foi testado.
 - [x] **T34** Atualizar o `README.md` com instalação, execução, testes e links.
-- [ ] **T35** (Joyce) Gravar o vídeo narrado de pelo menos 5 minutos.
+- [x] **T35** (Joyce) Gravar o vídeo narrado de pelo menos 5 minutos.
+  Um único vídeo (OneDrive) atende T35 e T41; o link está nos dois campos do formulário.
 
 ## Sprint 6: testes e correções (20 a 27/11)
 
@@ -99,12 +100,13 @@ Tarefas marcadas com **(Joyce)** são feitas por quem entrega o projeto.
   - [x] **T39d** L7, L8 e L12: seção "Segurança e privacidade" na página da campanha, com link no rodapé (RF-01).
 - [x] **T40** Consolidar o laudo de qualidade em PDF, com erros, correções e evidências reais.
   Feito em `docs/testes/laudo-qualidade.md` e `.pdf`, com prints em `docs/testes/evidencias/`.
-- [ ] **T41** (Joyce) Gravar o vídeo das correções, com até 5 minutos.
+- [x] **T41** (Joyce) Gravar o vídeo das correções, com até 5 minutos.
+  Mesmo vídeo da T35.
 
 ## Entrega (28 a 30/11)
 
 - [x] **T42** Conferir requisitos, spec, plano e documentação contra o sistema final.
   Feito em 07/12: todos os RF têm teste (115/115), todas as rotas estão no plano, os diagramas e o banco seguem válidos, e README, revisão da etapa 1, spec e manual foram atualizados.
-- [ ] **T43** Preencher os dados técnicos e links do formulário da etapa 2.
-  Falta só o link dos dois vídeos (T35 e T41); testes e laudo já estão no formulário.
+- [x] **T43** Preencher os dados técnicos e links do formulário da etapa 2.
+  Repositório, solução, vídeo, testes e laudo preenchidos em 07/12.
 - [ ] **T44** (Joyce) Preencher nome e RGM, revisar e entregar até 30/11.
